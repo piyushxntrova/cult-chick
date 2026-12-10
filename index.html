@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cultchick skincare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* VOICE   quiet luxury skincare: porcelain, silver, black ink, one breath of aqua
+   IDEA    the video's scroll story retold for skin: ten-step shelf to three, twist-lift-drop, formula orbit, ritual, buy
+   PICTURE the client's own product photography, feathered into a porcelain ground, split so the dropper really lifts
+   COLOUR+TYPE porcelain #f0eff4, ink #121214, night #0e0e11, aqua #9ad3d1 / #2c7471; Cormorant Garamond + Manrope
+   LAYOUT  pill nav, sticky hero under a curved sheet, sticky scenes, full-bleed shelf, dark formula, cards, buy box, bag */
+/* hero (sticky, sheet slides over) */
+.hero{position:sticky;top:0;overflow-x:clip;height:100vh;min-height:640px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:3vw;padding:110px max(5vw,18px) 50px;max-width:1340px;margin:0 auto}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:26px}
+.tag img{width:22px;height:20px;object-fit:contain}
+.hero h1{font-size:clamp(58px,8.6vw,132px);letter-spacing:-.03em;line-height:.92}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:30em;margin:26px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.trio{position:relative;height:min(70vh,620px);perspective:1000px}
+.trio .b{position:absolute;bottom:4%;will-change:transform}
+.trio .b img{height:100%;width:auto}
+.trio .b1{left:0;height:78%}.trio .b2{left:50%;height:94%;margin-left:calc(min(70vh,620px)*-.183);z-index:2}.trio .b3{right:0;height:72%}
+.trio .b{cursor:pointer;outline:none}
+.trio .b img{transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+.trio .b:hover img,.trio .b:focus-visible img{transform:translateY(-14px) scale(1.03);filter:drop-shadow(0 22px 26px rgba(18,18,20,.16))}
+.trio .b360{position:absolute;left:50%;top:-4%;translate:-50% 0;font-size:11px;font-weight:700;letter-spacing:.08em;padding:6px 11px;border-radius:999px;background:var(--ink);color:#fff;opacity:0;transform:translateY(8px);transition:.35s;pointer-events:none;white-space:nowrap;z-index:3}
+.trio .b:hover .b360,.trio .b:focus-visible .b360{opacity:1;transform:none}
+.trio .b:focus-visible img{outline:2px solid var(--aqua-d);outline-offset:6px;border-radius:12px}
+@media(hover:none){.trio .b360{opacity:.9;transform:none;top:0}}
+.trio .shadow{position:absolute;left:6%;right:6%;bottom:2%;height:40px;background:radial-gradient(ellipse at 50% 50%,rgba(18,18,20,.18),transparent 70%)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;align-content:center;gap:0;padding-top:96px}.trio{height:36vh;order:-1}.trio .b2{margin-left:calc(36vh*-.183)}.hero p.lead{margin:16px 0 20px;font-size:16px}}
+
+@media(max-width:860px) and (max-height:760px){.hero{position:relative;height:auto;min-height:100svh;align-content:start;padding-bottom:84px}.trio{height:max(230px,36svh)}.trio .b2{margin-left:calc(max(230px,36svh)*-.183)}}
+
+/* curved sheet */
+.sheet{position:relative;z-index:2;background:var(--bg);border-radius:50% 50% 0 0/clamp(40px,8vw,130px) clamp(40px,8vw,130px) 0 0;box-shadow:0 -40px 70px -40px rgba(18,18,20,.3)}
+.scene{position:relative;height:320vh}
+.scene.long{height:340vh}
+@media(max-width:760px){.scene{height:220vh}.scene.long{height:240vh}.stage .scap{font-size:14px}.stage .three{height:min(32vh,66vw);top:60%;gap:6vw}.stage #scap2{top:calc(60% + 84px)}.stage .say{top:14%}.stage .sb{height:44vh;top:66%}.stage .pool{top:calc(66% + 22vh + 6px)}}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.say{position:absolute;left:0;right:0;top:16%;text-align:center;padding:0 20px;font-size:clamp(38px,5.6vw,78px)}
+
+/* shelf scene */
+.row10{position:absolute;left:50%;top:60%;width:0;height:0}
+.mini{position:absolute;height:calc(clamp(96px,23vw,300px)*var(--r));translate:-50% -100%}
+.mini img{height:100%;width:auto;max-width:none}
+.shviz{display:flex;align-items:flex-end;justify-content:center;height:100%}
+.shviz img{height:calc(124px*var(--r));width:auto;margin:0 -3px;flex:none}
+.plank{position:absolute;left:50%;top:60%;width:min(94vw,1180px);height:10px;translate:-50% 0;border-radius:5px;background:linear-gradient(#fff,#d9d8de);box-shadow:0 14px 24px -12px rgba(18,18,20,.4)}
+/* width:max-content: an absolute box at left:50% is otherwise capped at half the screen and the third bottle hangs off */
+.three{position:absolute;left:50%;top:62%;translate:-50% -100%;width:max-content;display:flex;align-items:flex-end;gap:clamp(14px,3vw,48px);height:min(44vh,420px);--on:0}
+.three::before,.three::after{content:"";position:absolute;left:50%;translate:-50% 0;opacity:var(--on);pointer-events:none}
+.three::before{bottom:-8%;width:132%;height:112%;border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(214,238,237,.75) 52%,transparent)}
+.three::after{bottom:-9px;width:116%;height:10px;border-radius:5px;background:linear-gradient(#fff,#d9d8de);box-shadow:0 14px 24px -12px rgba(18,18,20,.4)}
+.scap{position:absolute;left:0;right:0;top:calc(60% + 34px);text-align:center;color:var(--muted);font-size:15px;padding:0 20px}
+.scap b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(24px,2.6vw,34px);color:var(--ink);display:block;margin-bottom:4px}
+#scap2{top:calc(62% + 90px);opacity:0}
+.three figure{position:relative;z-index:1;margin:0;height:100%;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(60px)}
+.three img{height:100%;width:auto;max-width:none;flex:none}
+.three figure:nth-child(1) img{height:90%}.three figure:nth-child(3) img{height:84%}
+.three figcaption{position:absolute;top:calc(100% + 18px);left:50%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap}
+.three figcaption i{font-style:normal;font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:var(--ink);color:var(--aqua)}
+
+/* dropper scene */
+.dcard{position:absolute;left:50%;top:12%;translate:-50% 0;width:min(1000px,92vw);text-align:center}
+.dcard h2{font-size:clamp(44px,6vw,80px)}
+.dcard p{margin-top:12px;color:var(--muted)}
+.dcard2{position:absolute;left:max(5vw,18px);top:42%;max-width:min(34vw,420px);opacity:0}
+.dcard2 p{margin-top:12px;color:var(--muted)}
+@media(max-width:760px){.dcard2{left:18px;right:18px;top:13%;max-width:none;text-align:center}}
+.dcard2 h2{font-size:clamp(36px,4.6vw,60px)}
+.sb{position:absolute;left:50%;top:64%;height:min(54vh,520px);aspect-ratio:430/1100;translate:-50% -50%}
+.sb>*{position:absolute;left:0;width:100%}
+.sb .body{top:31.8%;height:68.2%;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent 92%,#000);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.sb .top{top:0;height:32%;z-index:3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.sb .tube{top:28%;left:47%;width:6%;height:38%;z-index:1;border-radius:0 0 40% 40%/0 0 12% 12%;background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.95) 35%,rgba(200,198,210,.6) 70%,rgba(255,255,255,.5));box-shadow:inset 0 -30px 20px -10px rgba(154,211,209,.5)}
+.sb .top,.sb .tube{transform-origin:50% 100%;will-change:transform}
+.pool{position:absolute;left:50%;top:calc(64% + min(54vh,520px)/2 + 6px);width:min(70vw,620px);height:60px;translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,rgba(154,211,209,.35),transparent 70%)}
+.ddrop{position:absolute;left:var(--dx);top:var(--dy);width:14px;height:20px;margin-left:-7px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 35% 35%,#fff,#d8f0ef 45%,rgba(120,190,188,.8));box-shadow:0 0 16px rgba(154,211,209,.8);opacity:0;z-index:4}
+.drip .ddrop{animation:dd 2.2s cubic-bezier(.55,0,.9,.5) infinite}
+.rip{position:absolute;left:var(--dx);top:var(--fy);width:40px;height:10px;margin:-5px 0 0 -20px;border-radius:50%;border:1.5px solid rgba(44,116,113,.55);opacity:0;z-index:4}
+.drip .rip{animation:rp 2.2s ease-out infinite}.drip .rip.b{animation-delay:.22s}
+@keyframes dd{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1)}50%{opacity:1;transform:translateY(var(--fall)) scaleY(1.2)}53%,100%{opacity:0;transform:translateY(var(--fall))}}
+@keyframes rp{0%,50%{opacity:0;transform:scale(.2)}54%{opacity:1}100%{opacity:0;transform:scale(6)}}
+.note2{position:absolute;bottom:5vh;left:0;right:0;text-align:center;font-size:13px;font-weight:600;color:var(--muted);opacity:0}
+
+/* formula orbit: bottles rise out of the disc */
+.formula{position:relative;z-index:2;background:var(--night);color:#efeef3;padding:clamp(80px,10vw,140px) 0;overflow:hidden}
+.formula::before{content:"";position:absolute;right:-10%;top:10%;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(154,211,209,.10),transparent 62%);pointer-events:none}
+.formula .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"head orbit" "list orbit";column-gap:4vw;align-content:center;align-items:center}
+.fhead{grid-area:head;align-self:end}.flist{grid-area:list;align-self:start}.formula .orbit{grid-area:orbit}
+.ftags{display:none}
+.formula .kicker{color:#a3a3ad}
+.formula h2{font-size:clamp(42px,5vw,70px);margin:16px 0 22px}
+.formula p{color:#a9a9b3;max-width:30em}
+.formula small{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:#7d7d87}
+.formula small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.fsteps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:4px;max-width:420px}
+.fsteps>li{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:16px;cursor:pointer;transition:background .3s,transform .3s;outline:none}
+.fsteps>li:hover,.fsteps>li:focus-visible,.fsteps>li.on{background:rgba(255,255,255,.06);transform:translateX(6px)}
+.fsteps b{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(154,211,209,.8);min-width:38px}
+.fsteps li.on b,.fsteps li:hover b{color:var(--aqua);-webkit-text-stroke:0}
+.fsteps span{display:flex;flex-direction:column;font-weight:600;color:#efeef3}
+.fsteps i{font-style:normal;font-weight:400;font-size:13px;color:#8d8d97;margin-top:2px}
+.fsteps em{margin-left:auto;font-style:normal;font-size:13px;color:var(--aqua);opacity:0;transition:opacity .3s}
+.fsteps li:hover em,.fsteps li.on em{opacity:1}
+.orbit{position:relative;width:100%;max-width:600px;margin:0 auto;--d:54%}
+.disc{position:relative;aspect-ratio:1}
+.orbit .ring{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(255,255,255,.10)}
+.orbit .ring.r2{inset:15%;border-style:dashed;border-color:rgba(154,211,209,.16);animation:spinr 60s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.orbit .core{position:absolute;left:50%;top:50%;width:var(--d);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 42% 30%,#ffffff,#e9e8ee 55%,#d6d5dd);box-shadow:0 0 0 12px rgba(255,255,255,.035),0 0 0 26px rgba(255,255,255,.02),0 50px 110px -20px rgba(154,211,209,.45),inset 0 -30px 60px -30px rgba(18,18,20,.25)}
+.orbit .floor{position:absolute;left:14%;right:14%;bottom:12%;height:9%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(18,18,20,.35),transparent 70%);filter:blur(4px)}
+/* the lift: same width as the disc, open at the top, round at the bottom, so bottles sit inside and rise out over the rim */
+.lift{position:absolute;z-index:2;left:calc((100% - var(--d))/2);width:var(--d);top:calc((100% - var(--d))/2 - var(--d)*.34);bottom:calc((100% - var(--d))/2);border-radius:0 0 999px 999px;overflow:hidden;pointer-events:none}
+.lift .row{position:absolute;left:0;right:0;bottom:11%;display:flex;justify-content:center;align-items:flex-end}
+.fb{width:auto;max-width:none;display:block;transition:opacity .4s,filter .4s;filter:drop-shadow(0 18px 18px rgba(18,18,20,.28))}
+.fb.b0{height:calc(var(--lh)*.73);margin-right:-11%}
+.fb.b1{height:calc(var(--lh)*.88);position:relative;z-index:2}
+.fb.b2{height:calc(var(--lh)*.67);margin-left:-9%}
+.lift[data-f] .fb{opacity:.35;filter:grayscale(.4) drop-shadow(0 18px 18px rgba(18,18,20,.2))}
+.lift[data-f="0"] .b0,.lift[data-f="1"] .b1,.lift[data-f="2"] .b2{opacity:1;filter:drop-shadow(0 24px 22px rgba(18,18,20,.35))}
+.chipset{position:absolute;inset:0;z-index:3;pointer-events:none}
+.chip{position:absolute;left:50%;top:50%;white-space:nowrap;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;background:#f8f7fb;color:var(--ink);font-size:13px;font-weight:600;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:opacity .35s}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--aqua-d)}
+.chip[data-p="1"]::before{background:#9b9ba6}.chip[data-p="2"]::before{background:#e0a458}
+.chip span{color:var(--aqua-d);font-weight:500;font-size:12px}
+.chipset[data-f] .chip{opacity:.25}.chipset[data-f="0"] [data-p="0"],.chipset[data-f="1"] [data-p="1"],.chipset[data-f="2"] [data-p="2"]{opacity:1}
+@media(max-width:860px){
+ .formula .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "orbit" "list";row-gap:20px}
+ .formula{padding-top:72px}
+ .formula .orbit{--d:66%;margin-top:26px}
+ .fsteps{max-width:560px;margin:0 auto;gap:10px}
+ .fsteps>li{flex-wrap:wrap;gap:0 14px;padding:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+ .fsteps>li:hover,.fsteps>li:focus-visible,.fsteps>li.on{transform:none;background:rgba(154,211,209,.09);box-shadow:inset 0 0 0 1px rgba(154,211,209,.45)}
+ .fsteps span{flex:1}.fsteps em{opacity:1}
+ .ftags{display:flex;flex-wrap:wrap;gap:6px;width:100%;list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.09)}
+ .ftags li{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;color:#d6d5de}
+ .flist small{max-width:560px;margin-left:auto;margin-right:auto}
+ .disc{margin:0 -4%}
+ .orbit .ring{inset:2%}.orbit .ring.r2{inset:10%}
+ .orbit .chipset{display:none}
+}
+@media(prefers-reduced-motion:reduce){.orbit .ring.r2{animation:none}}
+
+/* serum spotlight card */
+.grow{position:relative;z-index:2;background:var(--bg);padding:clamp(40px,6vw,80px) max(3vw,12px)}
+.grow .card{position:relative;height:min(88vh,780px);min-height:600px;border-radius:28px;overflow:hidden;max-width:1400px;margin:0 auto;transform-origin:50% 30%;background:radial-gradient(circle at 72% 48%,#dff1f0 0,#eef6f6 26%,#f7f7fa 58%,#efeef3 100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.g-big{position:absolute;right:-2%;top:50%;translate:0 -50%;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(260px,40vw,620px);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(44,116,113,.22);pointer-events:none;user-select:none}
+.g-big small{font-size:.4em;-webkit-text-stroke:1.5px rgba(44,116,113,.22)}
+.grow .gq{position:relative;z-index:2;padding:0 0 0 clamp(22px,5vw,80px);max-width:520px}
+.grow .gq .kicker{color:var(--aqua-d)}
+.grow .gq h2{font-size:clamp(40px,5vw,72px);margin-top:14px}
+.grow .gq p{color:var(--muted);margin:16px 0 24px;max-width:26em}
+.g-facts{list-style:none;padding:0;margin:0 0 28px;display:flex;gap:10px;flex-wrap:wrap}
+.g-facts li{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(18,18,20,.06);font-size:12px;color:var(--muted);min-width:110px}
+.g-facts b{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1;color:var(--ink)}
+.g-acts{display:flex;gap:10px;flex-wrap:wrap}
+.g-stage{position:relative;height:100%}
+.g-halo{position:absolute;left:50%;top:50%;width:min(36vw,480px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 45% 35%,#fff,rgba(255,255,255,.4) 55%,transparent 70%);box-shadow:0 0 0 1px rgba(44,116,113,.12)}
+.g-halo::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:1px dashed rgba(44,116,113,.2);animation:spinr 50s linear infinite}
+.g-bottle{position:absolute;left:50%;bottom:13%;height:74%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 40px 34px rgba(18,18,20,.25));will-change:transform}
+.g-shadow{position:absolute;left:50%;bottom:10%;width:min(18vw,220px);height:26px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(18,18,20,.28),transparent 70%)}
+.g-tag{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#fff;font-size:13px;font-weight:600;box-shadow:0 18px 40px -18px rgba(18,18,20,.35);opacity:0;transform:translateY(16px) scale(.92);transition:opacity .5s,transform .6s cubic-bezier(.34,1.4,.5,1);white-space:nowrap}
+.g-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px rgba(154,211,209,.3)}
+.g-tag.on{opacity:1;transform:none}
+.g-tag.t1{left:6%;top:24%}.g-tag.t2{right:6%;top:42%}.g-tag.t3{left:10%;bottom:24%}
+@media(max-width:860px){
+ .grow .card{grid-template-columns:1fr;height:auto;min-height:0;align-items:start}
+ .grow .gq{padding:34px 22px 0}
+ .g-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g-facts li{min-width:0;padding:10px 12px;font-size:11px}.g-facts b{font-size:19px;white-space:nowrap}
+ .g-acts .btn{flex:1 1 auto;justify-content:center}
+ .g-stage{height:min(96vw,480px)}
+ .g-halo{width:72vw}
+ .g-bottle{height:82%;bottom:9%}
+ .g-shadow{width:40vw;bottom:6%}
+ .g-big{top:auto;bottom:-4%;translate:none;font-size:70vw}
+ .g-tag{font-size:11px;padding:8px 12px}
+ .g-tag.t1{left:3%;top:12%}.g-tag.t2{right:3%;top:44%}.g-tag.t3{left:5%;bottom:16%}
+}
+@media(prefers-reduced-motion:reduce){.g-halo::after{animation:none}}
+
+/* ritual */
+.ritual{position:relative;z-index:2;background:var(--paper);padding:0 0 clamp(70px,9vw,120px);overflow:hidden;border-top:1px solid var(--line)}
+/* two crossed ribbons (plain-CSS port of the "infinite-ribbon" component) */
+/* both ribbons share one grid cell, so their centres meet mid-screen and opposite tilts make the X.
+   --rise = how far each end climbs: 56vw x tan(tilt) */
+.ribbons{position:relative;display:grid;grid-template-columns:minmax(0,1fr);--a:4deg;--rise:3.9vw;padding:calc(var(--rise) + 28px) 0}
+@media(max-width:640px){.ribbons{--a:9deg;--rise:8.9vw}}
+.ribbon{grid-area:1/1;position:relative;width:112%;margin-left:-6%;overflow:hidden;padding:clamp(11px,1.3vw,18px) 0;transform:rotate(var(--tilt));font-family:"Cormorant Garamond",serif;line-height:1.15;white-space:nowrap}
+.ribbon.ink{z-index:1;--tilt:var(--a);background:var(--ink);color:var(--bg);font-size:clamp(24px,3vw,42px);font-weight:500;box-shadow:0 18px 34px -22px rgba(18,18,20,.55)}
+.ribbon.aqua{z-index:2;--tilt:calc(var(--a) * -1);background:var(--aqua);color:var(--ink);font-size:clamp(24px,3vw,42px);font-style:italic;box-shadow:0 18px 34px -22px rgba(18,18,20,.55)}
+.ribbon .t{display:flex;width:max-content;animation:ribbon 120s linear infinite}
+.ribbon.aqua .t{animation-direction:reverse;animation-duration:160s}
+.ribbon .t>div{display:flex;align-items:center;gap:.7em;padding-right:.7em}
+.ribbon img{height:.6em;width:auto}
+.ribbon.ink img{filter:invert(1);opacity:.7}
+.ribbon.aqua img{opacity:.55}
+@keyframes ribbon{to{transform:translateX(-50%)}}
+.ritual .grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:4vw;align-items:end;margin-top:clamp(50px,7vw,90px)}
+.ritual h2{font-size:clamp(44px,5vw,70px);margin-top:14px}
+.ctl{display:flex;gap:8px;margin-top:26px}
+.round{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;font-size:18px}
+.round:hover{background:var(--bg)}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.rc{flex:0 0 min(290px,78vw);scroll-snap-align:start;background:var(--bg);border-radius:22px;padding:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.rc .ph{border-radius:16px;overflow:hidden;aspect-ratio:4/4.4;background:#efeef3}
+.rc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.rc:hover .ph img{transform:scale(1.05)}
+.rc .meta{padding:14px 8px 8px}
+.rc .when{font-size:12px;font-weight:600;color:var(--aqua-d)}
+.rc h3{font-size:28px;margin:4px 0 6px}
+.rc p{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.ritual .grid{grid-template-columns:1fr}}
+
+/* compare */
+.compare{position:relative;z-index:2;background:var(--bg);padding:clamp(80px,10vw,140px) 0;text-align:center}
+.compare h2{font-size:clamp(42px,5.4vw,74px)}
+.compare .sub{color:var(--muted);margin-top:12px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:24px;margin-top:56px;text-align:left}
+.vc{border-radius:26px;padding:26px;min-height:450px;display:flex;flex-direction:column;transition:filter 1s,opacity 1s,transform 1s}
+.vc.a{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.vc.b{background:var(--night);color:#efeef3;filter:blur(10px);opacity:.4;transform:translateY(30px)}
+.vs.in .vc.b{filter:none;opacity:1;transform:none}
+.vc .viz{height:160px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.vc .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-top:auto}
+.vc.b .lbl{color:var(--aqua)}
+.vc .num{font-family:"Cormorant Garamond",serif;font-size:80px;line-height:1;margin:4px 0}
+.vc .num small{font-family:Manrope,sans-serif;font-size:15px;margin-left:8px}
+.vc ul{list-style:none;padding:0;margin:12px 0 0;font-size:15px;display:grid;gap:8px}
+.vc li{display:flex;gap:10px}
+.vc.a li::before{content:"–";color:var(--muted)}
+.vc.b li::before{content:"✓";color:var(--aqua)}
+.vc .btn{margin-top:22px}
+.vc.b .viz{height:200px;margin-top:-10px}
+.vc.b .vbowl{position:absolute;left:4%;right:4%;bottom:0;height:62%;border-radius:999px 999px 18px 18px;background:radial-gradient(ellipse at 50% 18%,#ffffff,#e6e5eb 70%);box-shadow:0 30px 60px -24px rgba(154,211,209,.45),inset 0 -20px 40px -24px rgba(18,18,20,.3)}
+.vc.b .viz img{position:relative;width:auto;max-width:none;filter:drop-shadow(0 16px 16px rgba(0,0,0,.35));margin-bottom:6%;transition:transform .5s cubic-bezier(.34,1.4,.5,1)}
+.vc.b .viz .v0{height:78%;margin-right:-4%}.vc.b .viz .v1{height:96%;z-index:2}.vc.b .viz .v2{height:72%;margin-left:-3%}
+.vc.b:hover .viz img{transform:translateY(-8px)}.vc.b:hover .viz .v1{transform:translateY(-14px)}
+.fine{font-size:13px;color:var(--muted);margin-top:28px}
+@media(max-width:720px){.vs{grid-template-columns:minmax(0,1fr)}.vc{min-height:0}}
+
+/* voices: staggered testimonial cards (js/voices.js) */
+.voices{position:relative;z-index:2;background:var(--bg);padding:clamp(40px,6vw,80px) 0 clamp(70px,9vw,120px)}
+.vhead{text-align:center}
+.vhead .kicker{justify-content:center}
+.voices h2{font-size:clamp(44px,5vw,70px);margin:14px 0 14px}
+.voices p.lead{color:var(--muted);max-width:30em;margin:0 auto}
+.stag{position:relative;height:540px;margin-top:20px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sc{position:absolute;left:50%;top:50%;width:var(--card,290px);height:var(--card,290px);margin:0;padding:32px;cursor:pointer;background:var(--paper);border:2px solid #dcdbe2;clip-path:polygon(50px 0,calc(100% - 50px) 0,100% 50px,100% 100%,calc(100% - 50px) 100%,50px 100%,0 100%,0 0);transition:transform .5s ease-in-out,opacity .4s,background-color .5s,color .5s,border-color .3s}
+.sc:hover{border-color:var(--aqua-d)}
+.sc.on{z-index:2;background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 8px 0 4px #dcdbe2;cursor:default}
+.sc.far{opacity:0;pointer-events:none}
+.sc-cut{position:absolute;right:-2px;top:48px;width:70.7px;height:2px;background:#dcdbe2;transform:rotate(45deg);transform-origin:100% 0}
+.sc img{width:48px;height:56px;object-fit:cover;object-position:top;background:#dcdbe2;margin-bottom:16px;box-shadow:3px 3px 0 var(--bg);pointer-events:none}
+.sc blockquote{margin:0;font-size:16px;font-weight:500;line-height:1.45}
+.sc figcaption{position:absolute;left:32px;right:32px;bottom:26px;font-size:13px;font-style:italic;line-height:1.4;color:var(--muted)}
+.sc.on figcaption{color:rgba(255,255,255,.75)}
+.sc-nav{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;gap:8px;z-index:3}
+.sc-nav button{width:56px;height:56px;display:grid;place-items:center;background:var(--paper);border:2px solid #dcdbe2;transition:background .2s,color .2s}
+.sc-nav button:hover{background:var(--ink);color:#fff}
+.sc-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.voices .note{text-align:center}
+@media(min-width:640px){.stag{height:600px}.sc blockquote{font-size:20px}}
+
+/* finder */
+.finder{position:relative;z-index:2;background:var(--paper);padding:clamp(80px,10vw,140px) 0;border-block:1px solid var(--line)}
+.finder .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:5vw;align-items:start}
+.finder h2{font-size:clamp(42px,5vw,70px);margin:14px 0 18px}
+.finder .grid>div:first-child p{color:var(--muted);max-width:26em}
+.quiz{background:var(--bg);border-radius:28px;padding:clamp(22px,3vw,40px);min-height:460px;box-shadow:inset 0 0 0 1px var(--line)}
+.prog{display:flex;gap:6px;margin-bottom:26px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .4s}
+.prog i.on{background:var(--ink)}
+.qz{animation:qin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateX(20px)}}
+.qz h3{font-size:clamp(28px,3vw,38px);margin-bottom:6px}
+.qz .hint{color:var(--muted);font-size:14px;margin-bottom:22px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{text-align:left;padding:18px;border-radius:18px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s;min-height:84px}
+.opts button:hover{box-shadow:inset 0 0 0 1.5px var(--ink);transform:translateY(-2px)}
+.opts b{display:block;font-size:16px}
+.opts span{font-size:13px;color:var(--muted)}
+.qback{margin-top:18px;font-size:14px;font-weight:600;color:var(--muted);min-height:44px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.pick{border-radius:16px;background:var(--paper);padding:10px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.pick img{height:150px;width:auto;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%)}
+.pick b{display:block;font-size:13px;margin-top:6px;line-height:1.3}
+.pick span{font-size:12px;color:var(--muted)}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.times div{padding:14px 16px;border-radius:16px;background:var(--paper)}
+.times b{display:block;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted);margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:860px){.finder .grid{grid-template-columns:1fr}}
+@media(max-width:520px){.opts,.times{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body data-page="home">
+
+<div class="intro" id="intro" aria-hidden="true"><div><img src="img/mono.png" alt=""><p>SKINCARE • SCIENCE • CONFIDENCE</p></div></div>
+<script>try{if(sessionStorage.getItem("cc-intro"))document.getElementById("intro").remove();else sessionStorage.setItem("cc-intro","1")}catch(e){}</script>
+
+
+<header class="hero" id="top">
+  <div>
+    <div class="tag rv"><img src="img/mono.png" alt="">Skincare · Science · Confidence</div>
+    <h1 class="rv">Three steps.<br><em class="silver">Real</em> skin.</h1>
+    <p class="lead rv">An acne-control cleanser, an anti-pigmentation serum and an SPF 50 PA++++ sunscreen. Everything your skin needs, nothing it doesn't.</p>
+    <div class="cta rv"><a class="btn" href="#shop">Shop the ritual</a><a class="btn line" href="#finder">Find my routine</a></div>
+    <!-- Trust badges: confirm each claim with the client before launch -->
+    <div class="rv hb"><ul class="badges"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Dermatologically tested</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Cruelty-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 5l14 14"/></svg>Paraben-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Made in India</li></ul></div>
+  </div>
+  <div class="trio" aria-label="cultchick cleanser, serum and sunscreen">
+    <div class="shadow"></div>
+    <div class="b b1" data-d="16" data-spin="cleanser" role="button" tabindex="0" aria-label="View the Acne Control Gentle Cleanser in 360°"><span class="b360">360°</span><img class="feather" src="img/cleanser.png" alt="Acne Control Gentle Cleanser"></div>
+    <div class="b b2" data-d="28" data-spin="serum" role="button" tabindex="0" aria-label="View the Anti Pigmentation Serum in 360°"><span class="b360">360°</span><img class="feather" src="img/serum.png" alt="Anti Pigmentation Serum"></div>
+    <div class="b b3" data-d="10" data-spin="spf" role="button" tabindex="0" aria-label="View the Sunscreen SPF 50 PA++++ in 360°"><span class="b360">360°</span><img class="feather" src="img/spf.png" alt="Sunscreen SPF 50 PA++++"></div>
+  </div>
+</header>
+
+<main>
+<section class="sheet" id="story">
+  <div class="scene" id="shelfScene">
+    <div class="stage">
+      <h2 class="say" id="sayA">The average routine has <em>ten</em> steps.</h2>
+      <h2 class="say" id="sayB" style="opacity:0">cultchick needs <em>three.</em></h2>
+      <div class="plank" id="plank"></div>
+      <div class="row10" id="row10"></div>
+      <p class="scap" id="scap1"><b>Ten bottles. Ten steps.</b>Toner, essence, serum, ampoule, mist, oil, gel, cream, eye cream, mask. Every single day.</p>
+      <p class="scap" id="scap2"><b>Cleanse · Treat · Protect</b>Three formulas made to layer. Two minutes, morning and night.</p>
+      <div class="three" id="three">
+        <figure><img decoding="async" class="feather" src="img/cleanser.png" alt="Cleanser"><figcaption><i>01</i>Cleanse</figcaption></figure>
+        <figure><img decoding="async" class="feather" src="img/serum.png" alt="Serum"><figcaption><i>02</i>Treat</figcaption></figure>
+        <figure><img decoding="async" class="feather" src="img/spf.png" alt="Sunscreen"><figcaption><i>03</i>Protect</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="scene long" id="dropScene">
+    <div class="stage" id="dropStage">
+      <div class="dcard" id="dcard"><h2>Twist. Lift. <em>Drop.</em></h2><p>3% tranexamic acid, released one drop at a time.</p></div>
+      <div class="dcard2" id="dcard2"><h2>One drop does the <em>work.</em></h2><p>Fades dark spots. Evens skin tone. Brightens complexion.</p></div>
+      <div class="pool"></div>
+      <div class="sb" id="sb">
+        <div class="tube" id="tube"></div>
+        <img loading="lazy" decoding="async" class="body" src="img/serum-body.png" alt="Anti Pigmentation Serum bottle">
+        <img loading="lazy" decoding="async" class="top" id="dtop" src="img/serum-top.png" alt="">
+      </div>
+      <div class="ddrop" id="ddrop"></div><div class="rip"></div><div class="rip b"></div>
+      <div class="note2" id="note2">Step inside the formula ↓</div>
+    </div>
+  </div>
+</section>
+
+<section class="formula" id="formula">
+  <div class="wrap">
+    <div class="rv fhead">
+      <div class="kicker">The formula</div>
+      <h2>Three formulas.<br><em>Zero</em> guesswork.</h2>
+      <p>Each product does one job well: clear, treat, protect. Layered together, they make a complete daily routine without the ten-step shelf.</p>
+    </div>
+    <div class="rv flist">
+      <ol class="fsteps" id="fsteps">
+        <li data-f="0" tabindex="0"><b>01</b><span>Cleanse<i>Acne Control Gentle Cleanser</i></span><em>100 ml</em></li>
+        <li data-f="1" tabindex="0"><b>02</b><span>Treat<i>Anti Pigmentation Serum</i></span><em>30 ml</em></li>
+        <li data-f="2" tabindex="0"><b>03</b><span>Protect<i>Sunscreen SPF 50 PA++++</i></span><em>50 ml</em></li>
+      </ol>
+      <small>Key facts from every cultchick label</small>
+    </div>
+    <div class="orbit" id="orbit">
+      <div class="disc">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="core"><div class="floor"></div></div>
+        <div class="lift" id="lift"><div class="row">
+          <img class="fb b0" loading="lazy" decoding="async" src="img/cut/cleanser.png" alt="Acne Control Gentle Cleanser">
+          <img class="fb b1" loading="lazy" decoding="async" src="img/cut/serum.png" alt="Anti Pigmentation Serum">
+          <img class="fb b2" loading="lazy" decoding="async" src="img/cut/spf.png" alt="Sunscreen SPF 50 PA++++">
+        </div></div>
+      </div>
+      <div class="chipset" id="chipset"></div>
+    </div>
+  </div>
+</section>
+
+<section class="grow" id="growSec">
+  <div class="card" id="growCard">
+    <div class="g-big" aria-hidden="true">3<small>%</small></div>
+    <div class="gq">
+      <div class="kicker">Step 02 · The serum</div>
+      <h2>Spots fade.<br><em>Confidence</em> stays.</h2>
+      <p>The Anti Pigmentation Serum works on dark spots and uneven tone, so your skin looks like you, only brighter.</p>
+      <ul class="g-facts"><li><b>3%</b>Tranexamic acid</li><li><b>30 ml</b>1.01 fl oz</li><li><b>AM · PM</b>3–4 drops</li></ul>
+      <div class="g-acts"><button class="btn" data-spin="serum">Meet the serum · 360°</button><button class="btn line" id="gAdd">Add to bag</button></div>
+    </div>
+    <div class="g-stage" id="gStage">
+      <div class="g-halo"></div><div class="g-shadow"></div>
+      <img class="g-bottle" id="gBottle" loading="lazy" decoding="async" src="img/cut/serum.png" alt="cultchick Anti Pigmentation Serum">
+      <span class="g-tag t1">Fades dark spots</span><span class="g-tag t2">Evens skin tone</span><span class="g-tag t3">Brightens complexion</span>
+    </div>
+  </div>
+</section>
+
+<section class="ritual" id="ritual">
+  <div class="ribbons" aria-hidden="true">
+    <div class="ribbon ink"><div class="t"><div id="mq1"></div><div id="mq1b"></div></div></div>
+    <div class="ribbon aqua"><div class="t"><div id="mq2"></div><div id="mq2b"></div></div></div>
+  </div>
+  <div class="wrap grid">
+    <div class="rv">
+      <div class="kicker">The ritual</div>
+      <h2>Two minutes, <em>twice</em> a day.</h2>
+      <div class="ctl"><button class="round" id="prev" aria-label="Previous">←</button><button class="round" id="next" aria-label="Next">→</button></div>
+    </div>
+    <div class="cards" id="rcards" tabindex="0" aria-label="Ritual steps"></div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <h2 class="rv">Three bottles vs. <em>the ten-step shelf.</em></h2>
+    <p class="sub rv">More steps isn't better skin. The right three are.</p>
+    <div class="vs" id="vs">
+      <div class="vc a"><div class="viz" id="shelfViz"></div><div class="lbl">The usual shelf</div><div class="num">8–10<small>products</small></div><ul><li>Overlapping actives</li><li>Ten bottles to restock</li><li>Easy to skip steps</li></ul></div>
+      <div class="vc b"><div class="viz"><div class="vbowl"></div><img loading="lazy" decoding="async" src="img/cut/cleanser.png" alt="" class="v0"><img loading="lazy" decoding="async" src="img/cut/serum.png" alt="" class="v1"><img loading="lazy" decoding="async" src="img/cut/spf.png" alt="" class="v2"></div><div class="lbl">cultchick ritual</div><div class="num">3<small>products</small></div><ul><li>Cleanse, treat, protect</li><li>Made to layer together</li><li>Done in two minutes</li></ul><a class="btn light" href="#shop">Make the swap</a></div>
+    </div>
+    <p class="fine">Shelf figures describe a typical multi-step routine.</p>
+  </div>
+</section>
+
+<section class="voices">
+  <div class="wrap rv vhead">
+    <div class="kicker">Real routines</div>
+    <h2>Skin, <em>rewritten.</em></h2>
+    <p class="lead">What changes when the whole shelf becomes three bottles, in customers' own words.</p>
+    <a class="btn line" href="#shop" style="margin-top:22px">Make the swap →</a>
+  </div>
+  <div class="stag" id="stag" role="region" aria-label="Customer testimonials">
+    <div class="sc-nav">
+      <button type="button" data-step="-1" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" data-step="1" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <p class="wrap note">Sample quotes and stock photos for layout. Replace them with real, verified customer reviews before launch.</p>
+</section>
+
+<section class="finder" id="finder">
+  <div class="wrap grid">
+    <div class="rv">
+      <div class="kicker">Routine finder</div>
+      <h2>Your skin, <em>your</em> routine.</h2>
+      <p>Three quick questions and we'll build your morning and night routine from the cultchick shelf.</p>
+    </div>
+    <div class="quiz rv" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="gal">
+      <div class="main"><span class="badge" id="gBadge">Save ₹248</span><img loading="lazy" decoding="async" id="gMain" src="img/lineup-crop.png" alt="Selected product"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <form class="buybox" id="buyForm">
+      <h2>Your whole shelf, <em>in three.</em></h2>
+      <p class="desc">Cleanse, treat and protect with three formulas made to layer. Take the full set or pick what your skin needs.</p>
+      <div class="chips"><span>Acne control</span><span>3% tranexamic acid</span><span>SPF 50 PA++++</span><span>Blue light defense</span></div>
+      <div id="opts"></div>
+      <label class="subq"><input type="checkbox" id="subOn"><span>Subscribe &amp; save 15%<small>Refill every 2 months. Skip, pause or cancel anytime.</small></span></label>
+      <div class="brow">
+        <div class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><output id="qty">1</output><button type="button" data-q="1" aria-label="Increase">+</button></div>
+        <button class="btn" type="submit" id="addBtn">Add to bag</button>
+      </div>
+      <button class="btn express" type="button" id="buyNow">Buy now · express checkout</button>
+      <!-- Trust badges: confirm each claim with the client before launch --><ul class="badges"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Dermatologically tested</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Cruelty-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 5l14 14"/></svg>Paraben-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Made in India</li></ul>
+      <div class="trust"><span>Secure checkout</span><span>Free shipping over ₹999</span><span>30-day returns</span></div>
+      <p class="note">Prices in INR are placeholders until the client confirms them.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap grid">
+    <h2 class="rv">Good <em>questions.</em></h2>
+    <div class="rv">
+      <details open><summary>What order do I use them in?</summary><p>Cleanser first, then 3–4 drops of serum, then sunscreen as the last step every morning. At night, cleanse and use the serum.</p></details>
+      <details><summary>Can I use the serum every day?</summary><p>Yes, morning and/or night after cleansing. Always follow with sunscreen in the day.</p></details>
+      <details><summary>Is the sunscreen good for oily skin?</summary><p>It's lightweight and non-greasy with a matte finish, which suits oily and combination skin well.</p></details>
+      <details><summary>Is the cleanser suitable for sensitive skin?</summary><p>It's made as a gentle daily cleanser. If your skin is sensitive, patch test first and introduce one new product at a time.</p></details>
+      <details><summary>How long does each bottle last?</summary><p>Used daily, the 100 ml cleanser, 30 ml serum and 50 ml sunscreen each last roughly one to two months, depending on how much you use.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="js/site.js"></script>
+<script src="js/depot.js"></script>
+<script src="js/spin.js"></script>
+<script src="js/voices.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const {P,money,unit,add,openBag,watch}=window.CC;
+
+/* intro */
+const endIntro=()=>{const i=$('#intro');if(i)i.classList.add('done')};
+addEventListener('load',()=>setTimeout(endIntro,reduce?0:1300));setTimeout(endIntro,3500);
+
+/* hero */
+const hb=$$('.trio .b');hb.forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();CC.openSpin(b.dataset.spin)}}));let mx=0,my=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
+const hero=()=>{const p=clamp(scrollY/innerHeight);hb.forEach((b,i)=>{const d=+b.dataset.d;b.style.transform=`translate(${mx*d+(i-1)*p*60}px,${my*d*.5-p*40}px) rotate(${mx*d*.15}deg)`})};
+
+/* shelf scene: ten steps become three */
+/* real photos of a typical ten-step shelf, cut from img/shelf-ten.png; r = height relative to the toner */
+const ten=[['toner',333],['essence',304],['serum',259],['ampoule',235],['mist',296],['oil',260],['gel',273],['cream',133],['eye',252],['mask',129]].map(([n,h])=>[n,(h/333).toFixed(3)]);
+const mini=([n,r])=>`<img loading="lazy" decoding="async" src="img/shelf/${n}.png" alt="">`;
+$('#row10').innerHTML=ten.map(m=>`<div class="mini" style="--r:${m[1]}">${mini(m)}</div>`).join('');
+$('#shelfViz').innerHTML=`<div class="shviz">${ten.slice(0,8).map(([n,r])=>`<img loading="lazy" decoding="async" src="img/shelf/${n}.png" alt="" style="--r:${r}">`).join('')}</div>`;
+const minis=$$('.mini'),threeFigs=$$('#three figure'),shelfEl=$('#shelfScene');
+const stick=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
+const shelf=()=>{const p=stick(shelfEl),m=ease(seg(p,.2,.55)),sw=Math.min(innerWidth*.09,118);
+ minis.forEach((e,i)=>{e.style.transform=`translate(${(i-4.5)*sw*(1-m)}px,${-m*40}px) scale(${1-m*.6}) rotate(${(i-4.5)*m*6}deg)`;e.style.opacity=1-seg(p,.4,.56)});
+ $('#plank').style.opacity=1-seg(p,.42,.58);$('#scap1').style.opacity=1-seg(p,.24,.36);$('#scap2').style.opacity=seg(p,.68,.8);
+ const a=seg(p,.28,.4);$('#sayA').style.opacity=1-a;$('#sayA').style.transform=`translateY(${-a*30}px)`;
+ const b=seg(p,.5,.62);$('#sayB').style.opacity=b;$('#sayB').style.transform=`translateY(${(1-b)*30}px)`;
+ $('#three').style.setProperty('--on',seg(p,.48,.66));
+ threeFigs.forEach((f,i)=>{const t=ease(seg(p,.5+i*.06,.72+i*.06));f.style.opacity=t;f.style.transform=`translateY(${(1-t)*70}px)`})};
+
+/* dropper scene */
+const dropEl=$('#dropScene'),dstage=$('#dropStage'),sb=$('#sb'),dtop=$('#dtop'),tube=$('#tube');
+const dropper=()=>{const p=stick(dropEl),H=sb.offsetHeight;
+ const card=seg(p,.22,.34);$('#dcard').style.opacity=1-card;$('#dcard').style.transform=`translateY(${-card*30}px)`;
+ const tw=seg(p,.06,.22),lift=ease(seg(p,.2,.42)),move=ease(seg(p,.42,.56));
+ const rot=Math.sin(tw*Math.PI*3)*5*(1-lift)+move*8,dx=move*Math.min(H*.36,innerWidth*.26),dy=-lift*H*(innerWidth<760?.3:.42);
+ const tf=`translate(${dx}px,${dy}px) rotate(${rot}deg)`;dtop.style.transform=tf;tube.style.transform=tf;
+ const c2=seg(p,.58,.7);$('#dcard2').style.opacity=c2;$('#dcard2').style.transform=`translateY(${(1-c2)*24}px)`;
+ $('#note2').style.opacity=seg(p,.86,.96);
+ const sr=sb.getBoundingClientRect(),st=dstage.getBoundingClientRect(),tipX=sr.left-st.left+sr.width*.5+dx,tipY=sr.top-st.top+H*.66+dy,floorY=sr.bottom-st.top+4;
+ dstage.style.setProperty('--dx',tipX+'px');dstage.style.setProperty('--dy',tipY+'px');dstage.style.setProperty('--fy',floorY+'px');dstage.style.setProperty('--fall',(floorY-tipY-10)+'px');
+ dstage.classList.toggle('drip',p>.57&&p<.9&&!reduce)};
+
+/* 0 to 1 as an element crosses the screen */
+const pass=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
+
+/* formula orbit: bottles rise out of the disc, chips orbit, steps highlight a bottle */
+const facts=[[0,'Cleanser','Acne control'],[0,'Gentle','Gel cleanser'],[1,'3%','Tranexamic acid'],[1,'Fades','Dark spots'],[1,'Evens','Skin tone'],[2,'SPF','50'],[2,'PA','++++'],[2,'UVA/UVB','Broad spectrum'],[2,'Blue light','Defense'],[2,'Finish','Matte']];
+const orbit=$('#orbit'),chipset=$('#chipset'),lift=$('#lift'),mobO=matchMedia('(max-width:860px)');
+const chips=facts.map(([p,a,b])=>{const e=document.createElement('div');e.className='chip';e.dataset.p=p;e.innerHTML=`${a} <span>${b}</span>`;chipset.appendChild(e);return e});
+/* phones: the same facts sit inside each product card instead of orbiting */
+$$('#fsteps>li').forEach(li=>li.insertAdjacentHTML('beforeend',`<ul class="ftags">${facts.filter(f=>f[0]==li.dataset.f).map(([,a,b])=>`<li>${a==='SPF'?'SPF '+b:a==='PA'?'PA'+b:a==='3%'?'3% '+b:b}</li>`).join('')}</ul>`));
+const sizeLift=()=>lift.style.setProperty('--lh',lift.offsetHeight+'px');sizeLift();addEventListener('resize',sizeLift);
+const focusF=f=>{[lift,chipset].forEach(el=>f==null?el.removeAttribute('data-f'):el.dataset.f=f);$$('#fsteps>li').forEach(li=>li.classList.toggle('on',li.dataset.f==f))};
+$$('#fsteps>li').forEach(li=>{li.addEventListener('mouseenter',()=>focusF(li.dataset.f));li.addEventListener('focus',()=>focusF(li.dataset.f));li.addEventListener('click',()=>{if(lift.dataset.f===li.dataset.f&&matchMedia('(hover:none)').matches)focusF(null);else focusF(li.dataset.f)});li.addEventListener('keydown',e=>{if(e.key==='Enter')CC.openSpin(['cleanser','serum','spf'][li.dataset.f])})});
+$('#fsteps').addEventListener('mouseleave',()=>focusF(null));
+const formula=()=>{const p=pass(orbit);
+ if(mobO.matches)return;const W=orbit.offsetWidth,R=W*.47,th=p*120;chips.forEach((c,i)=>{const a=i/chips.length*360+th-90;c.style.transform=`rotate(${a}deg) translate(${R}px) rotate(${-a}deg) translate(-50%,-50%)`})};
+
+/* serum spotlight */
+const gb=$('#gBottle'),gtags=$$('#gStage .g-tag');$('#gAdd').textContent=`Add to bag · ${CC.money(CC.P.serum.price)}`;CC.trolley($('#gAdd'),()=>({id:'serum',add:()=>CC.add('serum')}));
+/* growing card */
+const gc=$('#growCard');const grow=()=>{const q=pass($('#growSec')),p=ease(seg(q,0,.45));gc.style.transform=`scale(${lerp(.86,1,p)})`;gc.style.borderRadius=lerp(56,28,p)+'px';
+ if(!reduce)gb.style.transform=`translateY(${lerp(70,-30,ease(seg(q,.05,.8)))}px) rotate(${lerp(-7,4,seg(q,.05,.8))}deg)`;gtags.forEach((t,i)=>t.classList.toggle('on',q>.28+i*.07))};
+
+/* marquee + ritual cards */
+const sep='<img loading="lazy" decoding="async" src="img/mono.png" alt="">',mq=(a,n)=>Array(n).fill(a).flat().map(w=>`<span>${w}</span>${sep}`).join('');
+$('#mq1').innerHTML=$('#mq1b').innerHTML=mq(['Tranexamic acid','SPF 50','PA++++','UVA/UVB','Blue light defense','Acne control'],3);
+$('#mq2').innerHTML=$('#mq2b').innerHTML=mq(['gentle','lightweight','non-greasy','matte finish','every day'],5);
+const RC=[['img/cleanser-box.png','Morning & night','Cleanse','Massage 1–2 pumps of the gentle gel cleanser onto damp skin. Rinse.'],['img/serum-box.png','Morning & night','Treat','Press 3–4 drops of serum into clean skin, focusing on dark spots.'],['img/spf-box.png','Every morning','Protect','Finish with SPF 50 PA++++. Reapply every two hours in the sun.'],['img/cleanser-clear-box.png','Day 30 onwards','Keep going','Consistency is the secret. Refills arrive before you run out.']];
+const rcards=$('#rcards');rcards.innerHTML=RC.map(([img,w,h,p])=>`<article class="rc"><div class="ph"><img loading="lazy" decoding="async" src="${img}" alt="${h}"></div><div class="meta"><div class="when">${w}</div><h3>${h}</h3><p>${p}</p></div></article>`).join('');
+const go=d=>{const c=rcards.querySelector('.rc');rcards.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+rcards.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+/* routine finder */
+const Q=[{k:'type',q:'What is your skin type?',h:'Pick the closest match.',o:[['oily','Oily','Shiny by midday'],['combo','Combination','Oily T-zone, drier cheeks'],['dry','Dry','Feels tight, flaky patches'],['sensitive','Sensitive','Reacts easily']]},
+ {k:'concern',q:'What bothers you most?',h:'Your main focus right now.',o:[['acne','Breakouts','Spots and congestion'],['spots','Dark spots','Marks and uneven tone'],['sun','Sun protection','Daily defense'],['all','A bit of everything','Clear, even, protected']]},
+ {k:'steps',q:'How many steps do you want?',h:'Be honest, mornings are busy.',o:[['min','Keep it minimal','Two products'],['full','The full ritual','All three together']]}];
+const tips={oily:'The matte-finish SPF is a great fit for oily skin.',combo:'Focus the serum where spots and marks show most.',dry:'Follow the serum with your usual moisturiser before SPF.',sensitive:'Patch test first and add one new product at a time.'};
+let qa={},qi=0;const quiz=$('#quiz');
+const recommend=()=>qa.steps==='full'||qa.concern==='all'?['cleanser','serum','spf']:{acne:['cleanser','spf'],spots:['serum','spf'],sun:['cleanser','spf']}[qa.concern];
+const renderQuiz=()=>{const prog=`<div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=qi?'on':''}"></i>`).join('')}</div>`;
+ if(qi<3){const s=Q[qi];quiz.innerHTML=prog+`<div class="qz"><h3>${s.q}</h3><p class="hint">${s.h}</p><div class="opts">${s.o.map(([v,t,d])=>`<button data-v="${v}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>${qi?'<button class="qback" id="qback">← Back</button>':''}</div>`;
+  quiz.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{qa[s.k]=b.dataset.v;qi++;renderQuiz()});const bk=$('#qback');if(bk)bk.onclick=()=>{qi--;renderQuiz()};return}
+ const r=recommend(),tot=r.reduce((a,id)=>a+P[id].price,0),am=r.map(id=>P[id].step).join(' → '),pmL=r.filter(id=>id!=='spf'),pm=pmL.length?pmL.map(id=>P[id].step).join(' → '):'Cleanse';
+ quiz.innerHTML=prog+`<div class="qz"><h3>Your <em>routine.</em></h3><div class="picks">${r.map(id=>`<div class="pick"><img loading="lazy" decoding="async" src="${P[id].img}" alt=""><b>${P[id].name}</b><span>${P[id].step} · ${money(P[id].price)}</span></div>`).join('')}</div><div class="times"><div><b>Morning</b>${am}</div><div><b>Night</b>${pm}</div></div><p class="tip">${tips[qa.type]}</p><div class="acts">${r.length===3?`<button class="btn" data-add="ritual">Add the Ritual set · ${money(P.ritual.price)}</button>`:`<button class="btn" id="addAll">Add routine · ${money(tot)}</button>`}<button class="btn line" id="qagain">Start over</button></div></div>`;
+ const aa=$('#addAll');if(aa)aa.onclick=()=>CC.fly(aa,r,()=>{r.forEach(id=>add(id,1,false,true));openBag()});$('#qagain').onclick=()=>{qa={};qi=0;renderQuiz()}};
+renderQuiz();
+
+/* buy box */
+let pick='ritual',qty=1;
+$('#opts').innerHTML=['ritual','cleanser','serum','spf'].map((id,i)=>`<label class="opt"><input type="radio" name="pick" value="${id}" ${i?'':'checked'}><span class="t">${P[id].name}${id==='ritual'?'<span class="save">Save ₹248</span>':''}<small>${P[id].size}</small></span><span class="price" data-pr="${id}"></span></label>`).join('');
+const setGal=i=>{const g=P[pick].gal;$('#gMain').src=g[i];$('#gMain').alt=P[pick].name;$$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+const renderBuy=()=>{const sub=$('#subOn').checked;
+ $$('[data-pr]').forEach(e=>{const id=e.dataset.pr,u=unit(id,sub),was=P[id].was||(sub?P[id].price:0);e.innerHTML=money(u)+(was&&was!==u?`<s>${money(was)}</s>`:'')});
+ $('#qty').textContent=qty;CC.label($('#addBtn'),`Add to bag · ${money(unit(pick,sub)*qty)}`);
+ $('#gBadge').style.display=pick==='ritual'?'':'none';
+ $('#thumbs').innerHTML=P[pick].gal.map((g,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}" aria-label="Image ${i+1}"><img loading="lazy" decoding="async" src="${g}" alt=""></button>`).join('');setGal(0)};
+$('#opts').addEventListener('change',e=>{pick=e.target.value;renderBuy()});$('#subOn').onchange=renderBuy;
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)setGal(+b.dataset.i)};
+$$('.brow [data-q]').forEach(b=>b.onclick=()=>{qty=clamp(qty+ +b.dataset.q,1,9);renderBuy()});
+renderBuy();
+
+$('#buyForm').onsubmit=e=>e.preventDefault();
+/* Add to bag: the trolley rolls in, the product drops in, and the bag opens once it has rolled away */
+CC.trolley($('#addBtn'),()=>{const id=pick,n=qty,s=$('#subOn').checked;return{id,add:()=>add(id,n,s,true),after:openBag}});
+CC.depot($('#buyNow'),()=>{const id=pick,n=qty,s=$('#subOn').checked;return()=>{CC.clear();add(id,n,s,true);location.href='checkout.html'}});
+
+/* scroll loop */
+let tk=false;const run=()=>{tk=false;hero();shelf();dropper();formula();grow()};
+const req=()=>{if(!tk){tk=true;requestAnimationFrame(run)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('pointermove',req,{passive:true});
+run();
+}
+</script>
+</body>
+</html>

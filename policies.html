@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policies · cultchick skincare</title>
+<meta name="description" content="cultchick shipping, returns, privacy and terms.">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="policies">
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Policies</span></nav>
+    <div class="phead"><h1>The fine <em>print.</em></h1><p>Shipping, returns, privacy and terms, in plain words.</p></div>
+    <div class="pol" style="padding-bottom:clamp(40px,6vw,80px)">
+      <nav aria-label="Policies" id="pnav"><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
+      <article>
+        <div class="flag">Template text for layout. Have the client and a legal advisor review and replace it before launch.</div>
+        <section id="shipping">
+          <h2>Shipping</h2>
+          <p class="upd">Last updated: [date]</p>
+          <p>We ship across India.</p>
+          <h3>Rates and times</h3>
+          <ul><li>Standard: 3–5 business days. Free on orders over ₹999, otherwise ₹79.</li><li>Express: 1–2 business days, ₹149.</li></ul>
+          <h3>Dispatch</h3>
+          <p>Orders are packed and handed to our courier partner on business days. You'll get a tracking link by email and SMS as soon as your parcel ships.</p>
+          <h3>Cash on delivery</h3>
+          <p>Available on eligible PIN codes. Please keep the exact amount ready.</p>
+        </section>
+        <section id="returns">
+          <h2>Returns</h2>
+          <p class="upd">Last updated: [date]</p>
+          <p>If something isn't right, you can return unopened, unused products within 30 days of delivery.</p>
+          <h3>How to return</h3>
+          <ul><li>Email us with your order number and the items you'd like to return.</li><li>We'll arrange a pickup or share return instructions.</li><li>Refunds go back to your original payment method within 5–7 business days of the return reaching us. COD orders are refunded by bank transfer or UPI.</li></ul>
+          <h3>Damaged or wrong items</h3>
+          <p>Tell us within 48 hours of delivery with a photo and we'll send a replacement at no cost.</p>
+          <h3>Subscriptions</h3>
+          <p>Skip, pause or cancel any time before your next refill ships, from your account or by contacting us.</p>
+        </section>
+        <section id="privacy">
+          <h2>Privacy</h2>
+          <p class="upd">Last updated: [date]</p>
+          <p>We collect only what we need to process your order and support you: your name, contact details, delivery address and order history. Payments are handled by our payment provider; we never see or store your full card details.</p>
+          <h3>How we use it</h3>
+          <ul><li>To deliver orders and send order updates.</li><li>To answer your questions.</li><li>To send offers, only if you've opted in. You can unsubscribe any time.</li></ul>
+          <h3>Your choices</h3>
+          <p>You can ask us to access, correct or delete your personal data by contacting us.</p>
+        </section>
+        <section id="terms" style="border:0">
+          <h2>Terms</h2>
+          <p class="upd">Last updated: [date]</p>
+          <p>By using this site and placing an order you agree to these terms.</p>
+          <h3>Products</h3>
+          <p>Our products are cosmetics, not medicines. Results vary from person to person. Patch test before first use and stop using any product that irritates your skin.</p>
+          <h3>Pricing</h3>
+          <p>All prices are in Indian rupees and include applicable taxes. We may change prices at any time; the price you pay is the one shown at checkout.</p>
+          <h3>Contact</h3>
+          <p>Questions about these terms? <a href="contact.html">Contact us</a>.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+<script src="js/site.js"></script>
+<script>
+{const {$$}=CC,links=$$('#pnav a'),secs=$$('.pol section');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});secs.forEach(s=>io.observe(s));}
+</script>
+</body>
+</html>

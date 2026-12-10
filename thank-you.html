@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order confirmed · cultchick skincare</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="thanks">
+<main class="page sec">
+  <div class="wrap ty" id="ty"></div>
+</main>
+
+<script src="js/site.js"></script>
+<script>
+{
+const {P,money,SHIP,$}=CC;let o=null;try{o=JSON.parse(sessionStorage.getItem('cc-order'))}catch(e){}
+const tick='<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>';
+if(!o){$('#ty').innerHTML=`<h1>No recent <em>order.</em></h1><p class="lead">Once you check out, your confirmation appears here.</p><div style="margin-top:28px"><a class="btn" href="shop.html">Shop the essentials</a></div>`}
+else{const d=new Date(o.date),eta=new Date(o.date+(o.ship==='express'?2:5)*864e5),fmt=x=>x.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+ $('#ty').innerHTML=`${tick}<div class="kicker" style="justify-content:center">Order ${o.no}</div><h1 style="margin-top:12px">Thank you, <em>${o.name.replace(/[<>&"]/g,'')}.</em></h1>
+ <p class="lead">Your ritual is on its way. A confirmation goes to <b>${o.email.replace(/[<>&"]/g,'')}</b>. Expected by <b>${fmt(eta)}</b> with ${SHIP[o.ship].name.toLowerCase()} delivery.</p>
+ <div class="tygrid"><div><i>01 · TODAY</i><b>Order placed</b>Paid by ${o.pay}.</div><div><i>02 · WITHIN 24 HRS</i><b>Packed &amp; shipped</b>Tracking link by email and SMS.</div><div><i>03 · BY ${fmt(eta).toUpperCase()}</i><b>Delivered</b>Start with step one: cleanse.</div></div>
+ <div class="tybox"><h2 style="font-size:30px;margin-bottom:10px">Order summary</h2>${o.items.map(e=>`<div class="sline"><div class="im"><img src="${P[e.id].box}" alt=""><b>${e.q}</b></div><div class="n">${P[e.id].name}<small>${e.sub?'Subscribe & save · every 2 months':P[e.id].size}</small></div><b>${money(e.u*e.q)}</b></div>`).join('')}
+ <div style="margin-top:14px"><div class="srow"><span>Subtotal</span><span>${money(o.t.sub)}</span></div>${o.t.disc?`<div class="srow dsc"><span>Discount (${o.t.code})</span><span>−${money(o.t.disc)}</span></div>`:''}<div class="srow"><span>Shipping</span><span>${o.t.ship?money(o.t.ship):'Free'}</span></div><div class="srow tot"><span>Total</span><span>${money(o.t.total)}</span></div></div>
+ <p class="note">Demo order: nothing was charged. Connect the store's checkout and payment provider before launch.</p></div>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px"><a class="btn" href="index.html#ritual">How to use your ritual</a><a class="btn line" href="shop.html">Continue shopping</a></div>
+ <p class="note" style="margin-top:22px">Placed ${d.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})} · Questions? <a href="contact.html">Contact us</a></p>`}
+}
+</script>
+</body>
+</html>

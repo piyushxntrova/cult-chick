@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your bag · cultchick skincare</title>
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="cart">
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Bag</span></nav>
+    <div id="cart"></div>
+  </div>
+  <section class="band" id="upsell" hidden>
+    <div class="wrap">
+      <div class="shead"><div><div class="kicker">Complete the ritual</div><h2 style="margin-top:12px">You might <em>also</em> need</h2></div></div>
+      <div class="pgrid" id="xsell"></div>
+    </div>
+  </section>
+</main>
+
+<script src="js/site.js"></script>
+<script>
+{
+const {P,ORDER,money,unit,entries,count,totals,setQty,getCoupon,setCoupon,freebar,card,watch,$,toast}=CC;
+const cart=$('#cart');let msg='';
+const render=()=>{const n=count();
+ if(!n){cart.innerHTML=`<div class="emptyp"><h2>Your bag is <em>empty.</em></h2><p>Three essentials are all it takes. Start with the full ritual or pick one step.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="product.html?p=ritual">Shop the ritual · ${money(P.ritual.price)}</a><a class="btn line" href="shop.html">Browse all</a></div></div>`;
+  $('#upsell').hidden=false;$('#xsell').innerHTML=ORDER.map(card).join('');watch();return}
+ const t=totals(),es=entries();
+ cart.innerHTML=`<div class="phead" style="padding-bottom:30px"><h1>Your <em>bag.</em></h1><p>${n} item${n>1?'s':''}. Prices include all taxes.</p></div>
+ <div class="cartg"><div>${es.map(e=>`<div class="cline"><a href="product.html?p=${e.id}"><img src="${P[e.id].box}" alt="${P[e.id].name}"></a><div><h3><a href="product.html?p=${e.id}">${P[e.id].name}</a></h3><div class="sm">${e.sub?'Subscribe &amp; save 15% · every 2 months':P[e.id].size}</div>
+ <div class="acts"><div class="qty"><button data-k="${e.k}" data-d="-1" aria-label="Decrease">−</button><output>${e.q}</output><button data-k="${e.k}" data-d="1" aria-label="Increase">+</button></div><button class="linkb" data-sw="${e.k}">${e.sub?'Switch to one-time':'Subscribe &amp; save 15%'}</button><button class="linkb" data-rm="${e.k}">Remove</button></div></div>
+ <div class="lp">${money(e.u*e.q)}<small>${money(e.u)} each</small></div></div>`).join('')}
+ <p class="note" style="margin-top:20px"><a href="shop.html">← Continue shopping</a></p></div>
+ <aside class="sumc"><h2>Summary</h2><div class="freebar">${freebar(t.sub)}</div>
+ <div class="srow"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+ ${t.disc?`<div class="srow dsc"><span>Discount (${t.code}) <button class="linkb" id="rmCode">remove</button></span><span>−${money(t.disc)}</span></div>`:''}
+ <div class="srow"><span>Shipping</span><span>${t.ship?money(t.ship):'Free'}</span></div>
+ <div class="srow tot"><span>Total</span><span>${money(t.total)}</span></div>
+ <form class="coup" id="coup"><input id="code" placeholder="Discount code" aria-label="Discount code" value="${t.code}"><button class="btn line" type="submit">Apply</button></form>
+ <div class="${msg.startsWith('✓')?'ok':'err'}" role="status" style="margin-top:4px">${msg}</div>
+ <p class="note" style="margin-top:0">Demo code: WELCOME10 for 10% off.</p>
+ <a class="btn wide" href="checkout.html">Checkout · ${money(t.total)}</a>
+ <div class="pays" aria-label="Payment methods"><span>UPI</span><span>VISA</span><span>MASTERCARD</span><span>RUPAY</span><span>NETBANKING</span><span>COD</span></div></aside></div>`;
+ const ids=new Set(es.map(e=>e.id)),rest=ids.has('ritual')?[]:ORDER.filter(x=>!ids.has(x));
+ $('#upsell').hidden=!rest.length;$('#xsell').innerHTML=rest.map(card).join('');watch()};
+cart.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,bag=Object.fromEntries(entries().map(x=>[x.k,x.q]));
+ if(d.k)setQty(d.k,bag[d.k]+ +d.d);
+ if(d.rm){setQty(d.rm,0);toast('Removed from bag')}
+ if(d.sw){const q=bag[d.sw],[id,s]=d.sw.split('|');setQty(d.sw,0);setQty(s?id:id+'|s',(bag[s?id:id+'|s']||0)+q)}
+ if(b.id==='rmCode'){setCoupon('');msg='';render()}});
+cart.addEventListener('submit',e=>{if(e.target.id!=='coup')return;e.preventDefault();const c=$('#code').value;msg=setCoupon(c)?'✓ Code applied.':c.trim()?'That code isn\'t valid.':'';render()});
+document.addEventListener('cc:bag',render);render();
+}
+</script>
+</body>
+</html>

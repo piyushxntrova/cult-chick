@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · cultchick skincare</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="account">
+<main class="page sec">
+  <div class="wrap acc-w">
+    <h1 style="font-size:clamp(48px,6vw,80px);text-align:center" id="ah">Welcome <em>back.</em></h1>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="fIn" id="tIn">Sign in</button><button role="tab" aria-selected="false" aria-controls="fUp" id="tUp">Create account</button></div>
+    <form id="fIn" role="tabpanel" aria-labelledby="tIn" novalidate>
+      <div class="fld"><label>Email<input type="email" autocomplete="email" required></label><label>Password<input type="password" autocomplete="current-password" required></label></div>
+      <p style="text-align:right;margin-top:10px"><a class="linkb" href="#" id="forgot">Forgot password?</a></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <form id="fUp" role="tabpanel" aria-labelledby="tUp" hidden novalidate>
+      <div class="fld"><div class="two"><label>First name<input autocomplete="given-name" required></label><label>Last name<input autocomplete="family-name" required></label></div><label>Email<input type="email" autocomplete="email" required></label><label>Password<input type="password" autocomplete="new-password" minlength="8" required></label></div>
+      <label class="chk"><input type="checkbox" checked> Send me routine tips and early access to launches</label>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <div id="amsg" class="ok" role="status" style="text-align:center"></div>
+    <div class="perks"><b>With an account you can</b><ul><li>Track orders and reorder in one tap</li><li>Skip, pause or cancel subscriptions</li><li>Save addresses for faster checkout</li></ul></div>
+  </div>
+</main>
+<script src="js/site.js"></script>
+<script>
+{const {$}=CC;
+const tab=up=>{$('#tIn').setAttribute('aria-selected',!up);$('#tUp').setAttribute('aria-selected',up);$('#fIn').hidden=up;$('#fUp').hidden=!up;$('#ah').innerHTML=up?'Join the <em>cult.</em>':'Welcome <em>back.</em>';$('#amsg').textContent=''};
+$('#tIn').onclick=()=>tab(false);$('#tUp').onclick=()=>tab(true);if(location.hash==='#join')tab(true);
+const demo=e=>{e.preventDefault();$('#amsg').textContent='Demo only: customer accounts connect to the store platform (Shopify, WooCommerce…). Nothing was sent.';e.target.reset()};
+$('#fIn').onsubmit=demo;$('#fUp').onsubmit=demo;$('#forgot').onclick=e=>{e.preventDefault();$('#amsg').textContent='Demo only: password reset is handled by the store platform.'};}
+</script>
+</body>
+</html>

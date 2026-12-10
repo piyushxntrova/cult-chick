@@ -1,0 +1,366 @@
+// cultchick: first draft of the database schema (Prisma + MySQL).
+// When the Next.js project exists, copy this to prisma/schema.prisma and run `npx prisma migrate dev`.
+// Money is whole paise (Int): ₹1,899 = 189900. Never floats.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- customers ----------
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  phone         String?
+  role          Role           @default(CUSTOMER)
+  emailVerified DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  addresses     Address[]
+  orders        Order[]
+  cart          Cart?
+  subscriptions Subscription[]
+  reviews       Review[]
+  // Auth.js adds Account, Session and VerificationToken models; paste them in from its Prisma adapter docs.
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  phone     String
+  line1     String
+  line2     String?
+  city      String
+  state     String
+  pincode   String   @db.VarChar(6)
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ---------- catalog ----------
+
+enum ProductKind {
+  SINGLE
+  BUNDLE
+}
+
+model Product {
+  id          String       @id @default(cuid())
+  slug        String       @unique // cleanser, serum, spf, ritual (same ids as the current site)
+  name        String
+  shortName   String
+  step        String // Cleanse / Treat / Protect / Set of three
+  category    String // cleanse / treat / protect / set
+  kind        ProductKind  @default(SINGLE)
+  description String       @db.Text
+  images      Json // ["img/serum-box.png", ...]
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  variants    Variant[]
+  bundleItems BundleItem[] @relation("BundleParent")
+  reviews     Review[]
+}
+
+model Variant {
+  id            String         @id @default(cuid())
+  productId     String
+  product       Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku           String         @unique
+  size          String // "30 ml · 1.01 fl oz"
+  pricePaise    Int
+  comparePaise  Int? // the struck-through "was" price
+  isActive      Boolean        @default(true)
+  inventory     Inventory?
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+  inBundles     BundleItem[]   @relation("BundleChild")
+  subscriptions Subscription[]
+
+  @@index([productId])
+}
+
+// The Ritual set is a BUNDLE product; its stock comes from the three items inside it.
+model BundleItem {
+  id        String  @id @default(cuid())
+  bundleId  String
+  bundle    Product @relation("BundleParent", fields: [bundleId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   Variant @relation("BundleChild", fields: [variantId], references: [id])
+  qty       Int     @default(1)
+
+  @@unique([bundleId, variantId])
+}
+
+model Inventory {
+  variantId String   @id
+  variant   Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  onHand    Int      @default(0)
+  reserved  Int      @default(0) // held by unpaid orders
+  lowAt     Int      @default(10)
+  updatedAt DateTime @updatedAt
+}
+
+// ---------- bag ----------
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String?    @unique // null = guest cart, found by the cookie holding Cart.id
+  user      User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  couponCode String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String  @id @default(cuid())
+  cartId    String
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   Variant @relation(fields: [variantId], references: [id])
+  qty       Int
+  subscribe Boolean @default(false) // Subscribe & save 15%
+
+  @@unique([cartId, variantId, subscribe])
+}
+
+// ---------- orders and payments ----------
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  COD_CONFIRMED
+  PAID
+  PACKED
+  SHIPPED
+  DELIVERED
+  RTO
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  RAZORPAY
+  COD
+}
+
+model Order {
+  id              String            @id @default(cuid())
+  number          String            @unique // CC-10001, shown to the customer
+  userId          String?
+  user            User?             @relation(fields: [userId], references: [id])
+  email           String
+  status          OrderStatus       @default(PENDING_PAYMENT)
+  method          PaymentMethod
+  subtotalPaise   Int
+  discountPaise   Int               @default(0)
+  shippingPaise   Int               @default(0)
+  taxPaise        Int               @default(0)
+  totalPaise      Int
+  shipAddress     Json // address copied at purchase time
+  expiresAt       DateTime? // unpaid online orders release stock after this
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  items           OrderItem[]
+  payments        Payment[]
+  refunds         Refund[]
+  shipment        Shipment?
+  couponRedeemed  CouponRedemption?
+
+  @@index([userId])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id         String  @id @default(cuid())
+  orderId    String
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId  String
+  variant    Variant @relation(fields: [variantId], references: [id])
+  name       String // copied at purchase time
+  size       String
+  unitPaise  Int
+  qty        Int
+  subscribe  Boolean @default(false)
+
+  @@index([orderId])
+}
+
+enum PaymentStatus {
+  CREATED
+  AUTHORIZED
+  CAPTURED
+  FAILED
+  REFUNDED
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  orderId           String
+  order             Order         @relation(fields: [orderId], references: [id])
+  razorpayOrderId   String        @unique
+  razorpayPaymentId String?       @unique
+  status            PaymentStatus @default(CREATED)
+  amountPaise       Int
+  methodDetail      String? // upi / card / netbanking / wallet
+  raw               Json?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([orderId])
+}
+
+model Refund {
+  id               String   @id @default(cuid())
+  orderId          String
+  order            Order    @relation(fields: [orderId], references: [id])
+  razorpayRefundId String?  @unique
+  amountPaise      Int
+  reason           String?
+  createdAt        DateTime @default(now())
+
+  @@index([orderId])
+}
+
+// Every Razorpay / Shiprocket webhook id is stored once, so a repeated event is ignored.
+model WebhookEvent {
+  id         String   @id // the provider's event id
+  source     String // razorpay / shiprocket
+  type       String
+  receivedAt DateTime @default(now())
+}
+
+model Shipment {
+  id        String   @id @default(cuid())
+  orderId   String   @unique
+  order     Order    @relation(fields: [orderId], references: [id])
+  courier   String?
+  awb       String?  @unique
+  trackUrl  String?
+  status    String?
+  updatedAt DateTime @updatedAt
+}
+
+// ---------- promotions ----------
+
+enum CouponType {
+  PERCENT
+  FLAT
+  FREE_SHIPPING
+}
+
+model Coupon {
+  id          String             @id @default(cuid())
+  code        String             @unique
+  type        CouponType
+  value       Int // percent (10 = 10%) or paise
+  minPaise    Int                @default(0)
+  maxUses     Int?
+  perUser     Int                @default(1)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  isActive    Boolean            @default(true)
+  source      String? // "fill-the-sheet" for the discount game
+  redemptions CouponRedemption[]
+}
+
+model CouponRedemption {
+  id       String   @id @default(cuid())
+  couponId String
+  coupon   Coupon   @relation(fields: [couponId], references: [id])
+  orderId  String   @unique
+  order    Order    @relation(fields: [orderId], references: [id])
+  email    String
+  usedAt   DateTime @default(now())
+
+  @@index([couponId, email])
+}
+
+// ---------- subscriptions (Subscribe & save 15%) ----------
+
+enum SubscriptionStatus {
+  CREATED
+  ACTIVE
+  PAUSED
+  CANCELLED
+  COMPLETED
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String
+  user                   User               @relation(fields: [userId], references: [id])
+  variantId              String
+  variant                Variant            @relation(fields: [variantId], references: [id])
+  qty                    Int                @default(1)
+  razorpaySubscriptionId String             @unique
+  intervalMonths         Int                @default(2)
+  status                 SubscriptionStatus @default(CREATED)
+  nextChargeAt           DateTime?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  @@index([userId])
+}
+
+// ---------- content ----------
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  rating    Int // 1 to 5
+  title     String?
+  body      String   @db.Text
+  verified  Boolean  @default(false) // bought this product
+  approved  Boolean  @default(false) // shown only after an admin approves
+  createdAt DateTime @default(now())
+
+  @@unique([productId, userId])
+}
+
+model NewsletterSubscriber {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  confirmedAt  DateTime?
+  unsubscribed Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  topic     String?
+  message   String   @db.Text
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String? // admin user id
+  action    String // "order.status", "product.price", ...
+  target    String // e.g. order id
+  data      Json?
+  createdAt DateTime @default(now())
+
+  @@index([target])
+}

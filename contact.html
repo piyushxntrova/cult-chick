@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · cultchick skincare</title>
+<meta name="description" content="Questions about your order or your routine? Get in touch with cultchick.">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contact">
+<main class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Contact</span></nav>
+    <div class="phead">
+      <h1 class="rv">Talk to <em>us.</em></h1>
+      <p class="rv">Questions about an order, your routine or a product? Send a note and we'll get back to you.</p>
+    </div>
+    <div class="cgrid" style="padding-bottom:clamp(60px,8vw,110px)">
+      <div class="cinfo rv">
+        <!-- Contact details: fill in the client's real email, phone, hours and address -->
+        <div><small>Email</small><b>[support email]</b></div>
+        <div><small>WhatsApp / phone</small><b>[phone number]</b></div>
+        <div><small>Hours</small><b>[support hours]</b></div>
+        <div><small>Quick answers</small><a href="index.html#faq">Read the FAQ →</a><br><a href="policies.html#shipping">Shipping &amp; returns →</a></div>
+      </div>
+      <form class="cform rv" id="cform" novalidate>
+        <div class="fld">
+          <span style="font-size:13px;font-weight:600;color:var(--muted)">What's it about?</span>
+          <div class="topics"><label><input type="radio" name="topic" value="Order" checked><span>An order</span></label><label><input type="radio" name="topic" value="Routine"><span>My routine</span></label><label><input type="radio" name="topic" value="Product"><span>A product</span></label><label><input type="radio" name="topic" value="Other"><span>Something else</span></label></div>
+          <div class="two"><label>Name<input id="cn" autocomplete="name" required></label><label>Email<input id="ce" type="email" autocomplete="email" required></label></div>
+          <label>Order number (optional)<input id="co" placeholder="e.g. CC123456"></label>
+          <label>Message<textarea id="cm" required></textarea></label>
+        </div>
+        <button class="btn" type="submit">Send message</button>
+        <div id="cmsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="js/site.js"></script>
+<script>
+{const {$,$$}=CC;
+$('#cform').onsubmit=e=>{e.preventDefault();const bad=[['cn',v=>v.trim()],['ce',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],['cm',v=>v.trim().length>4]].filter(([id,f])=>!f($('#'+id).value)).map(([id])=>id);
+ $$('#cform .bad').forEach(x=>x.classList.remove('bad'));bad.forEach(id=>$('#'+id).classList.add('bad'));const m=$('#cmsg');
+ if(bad.length){m.className='err';m.textContent='Please add your name, a valid email and a message.';$('#'+bad[0]).focus();return}
+ m.className='ok';m.textContent='Thanks, your message is in. (Demo: connect a form service or helpdesk to receive it.)';e.target.reset()};}
+</script>
+</body>
+</html>

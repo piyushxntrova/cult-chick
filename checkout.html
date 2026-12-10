@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · cultchick skincare</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="minimal" data-page="checkout">
+<main class="cog" id="cog">
+  <div class="cof">
+    <form id="coForm" novalidate>
+      <h2><i>1</i>Contact</h2>
+      <div class="fld">
+        <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required aria-label="Email">
+        <label class="chk" style="margin-top:0"><input type="checkbox" checked> Email me about new launches and offers</label>
+      </div>
+
+      <h2><i>2</i>Delivery</h2>
+      <div class="fld">
+        <select id="country" aria-label="Country" autocomplete="country-name"><option>India</option></select>
+        <div class="two"><input id="fname" placeholder="First name" autocomplete="given-name" required aria-label="First name"><input id="lname" placeholder="Last name" autocomplete="family-name" required aria-label="Last name"></div>
+        <input id="addr" placeholder="Flat, house no., building, street" autocomplete="address-line1" required aria-label="Address">
+        <input id="addr2" placeholder="Area, landmark (optional)" autocomplete="address-line2" aria-label="Address line 2">
+        <div class="thr"><input id="city" placeholder="City" autocomplete="address-level2" required aria-label="City"><select id="state" required aria-label="State" autocomplete="address-level1"></select><input id="pin" placeholder="PIN code" inputmode="numeric" maxlength="6" autocomplete="postal-code" required aria-label="PIN code"></div>
+        <input id="phone" type="tel" placeholder="Mobile number (10 digits)" inputmode="numeric" maxlength="10" autocomplete="tel-national" required aria-label="Mobile number">
+      </div>
+
+      <h2><i>3</i>Shipping</h2>
+      <div class="radios" id="ship"></div>
+
+      <h2><i>4</i>Payment</h2>
+      <p class="sub">All transactions are secure and encrypted.</p>
+      <div class="radios" id="pay">
+        <label class="opt"><input type="radio" name="pay" value="UPI" checked><span class="t">UPI<small>Google Pay, PhonePe, Paytm or any UPI app</small></span></label>
+        <label class="opt"><input type="radio" name="pay" value="Card"><span class="t">Credit / debit card<small>Visa, Mastercard, RuPay</small></span></label>
+        <label class="opt"><input type="radio" name="pay" value="Netbanking"><span class="t">Netbanking<small>All major Indian banks</small></span></label>
+        <label class="opt"><input type="radio" name="pay" value="Cash on delivery"><span class="t">Cash on delivery<small>Pay when your order arrives</small></span></label>
+      </div>
+      <div class="paynote">You'll finish paying on the payment provider's secure page (Razorpay, Shopify Payments, Stripe…). It isn't connected in this demo, so no card or bank details are collected here.</div>
+      <label class="chk"><input type="checkbox" id="terms"> I agree to the <a href="policies.html#terms" target="_blank">terms</a> and <a href="policies.html#returns" target="_blank">return policy</a>.</label>
+
+      <button class="btn place" type="submit" id="place">Place order</button>
+      <div class="err" id="coErr" role="alert"></div>
+    </form>
+  </div>
+  <aside class="cos" id="cos">
+    <div>
+      <button class="sumtoggle" type="button" id="sumT" aria-expanded="false" aria-controls="coSum"><span>Show order summary ▾</span><b id="sumTot"></b></button>
+      <div id="coSum"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="js/site.js"></script>
+<script>
+{
+const {P,money,entries,count,totals,SHIP,FREE,clear,setCoupon,$,$$}=CC;
+if(!count()){$('#cog').outerHTML=`<main class="emptyp" style="padding-top:100px"><h2>Nothing to <em>check out.</em></h2><p>Your bag is empty.</p><a class="btn" href="shop.html">Shop the essentials</a></main>`}
+else{
+const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+$('#state').innerHTML='<option value="">State</option>'+STATES.map(s=>`<option>${s}</option>`).join('');
+const method=()=>($('#ship input:checked')||{}).value||'standard';
+const renderShip=()=>{const m=method(),s=totals().sub;$('#ship').innerHTML=Object.entries(SHIP).map(([k,v])=>`<label class="opt"><input type="radio" name="ship" value="${k}" ${k===m?'checked':''}><span class="t">${v.name}<small>${v.eta}</small></span><span class="price">${v.cost(s)?money(v.cost(s)):'Free'}</span></label>`).join('')};
+const renderSum=()=>{const t=totals(method());
+ $('#coSum').innerHTML=entries().map(e=>`<div class="sline"><div class="im"><img src="${P[e.id].box}" alt=""><b>${e.q}</b></div><div class="n">${P[e.id].name}<small>${e.sub?'Subscribe & save · every 2 months':P[e.id].size}</small></div><b>${money(e.u*e.q)}</b></div>`).join('')+
+ `<div style="margin-top:16px"><div class="srow"><span>Subtotal</span><span>${money(t.sub)}</span></div>${t.disc?`<div class="srow dsc"><span>Discount (${t.code})</span><span>−${money(t.disc)}</span></div>`:''}<div class="srow"><span>Shipping · ${SHIP[method()].name}</span><span>${t.ship?money(t.ship):'Free'}</span></div><div class="srow tot"><span>Total</span><span>${money(t.total)}</span></div><p class="note">Inclusive of all taxes. ${t.sub<FREE?`Add ${money(FREE-t.sub)} more for free standard shipping.`:''}</p></div>`;
+ $('#sumTot').textContent=money(t.total);$('#place').textContent=`Place order · ${money(t.total)}`};
+renderShip();renderSum();
+$('#ship').onchange=renderSum;
+$('#sumT').onclick=()=>{const o=$('#cos').classList.toggle('open');$('#sumT').setAttribute('aria-expanded',o);$('#sumT span').textContent=o?'Hide order summary ▴':'Show order summary ▾'};
+$('#pin').oninput=$('#phone').oninput=e=>e.target.value=e.target.value.replace(/\D/g,'');
+/* keep what the shopper typed if they leave and come back */
+const F=['email','fname','lname','addr','addr2','city','state','pin','phone'];
+try{const d=JSON.parse(sessionStorage.getItem('cc-co')||'{}');F.forEach(f=>{if(d[f])$('#'+f).value=d[f]})}catch(e){}
+$('#coForm').addEventListener('input',()=>{try{sessionStorage.setItem('cc-co',JSON.stringify(Object.fromEntries(F.map(f=>[f,$('#'+f).value]))))}catch(e){}});
+const rules={email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),fname:v=>v.trim(),lname:v=>v.trim(),addr:v=>v.trim().length>3,city:v=>v.trim(),state:v=>v,pin:v=>/^[1-9]\d{5}$/.test(v),phone:v=>/^[6-9]\d{9}$/.test(v)};
+const msgs={email:'a valid email',fname:'your first name',lname:'your last name',addr:'your address',city:'your city',state:'your state',pin:'a 6-digit PIN code',phone:'a 10-digit mobile number'};
+$('#coForm').onsubmit=e=>{e.preventDefault();const bad=Object.keys(rules).filter(k=>!rules[k]($('#'+k).value));
+ $$('.fld .bad').forEach(x=>x.classList.remove('bad'));bad.forEach(k=>{$('#'+k).classList.add('bad');$('#'+k).setAttribute('aria-invalid','true')});
+ if(bad.length){$('#coErr').textContent='Please enter '+bad.map(k=>msgs[k]).join(', ')+'.';$('#'+bad[0]).focus();return}
+ if(!$('#terms').checked){$('#coErr').textContent='Please accept the terms and return policy.';$('#terms').focus();return}
+ const t=totals(method()),order={no:'CC'+Date.now().toString().slice(-6),items:entries().map(e=>({id:e.id,q:e.q,sub:e.sub,u:e.u})),t,ship:method(),pay:$('#pay input:checked').value,email:$('#email').value,name:$('#fname').value.trim(),city:$('#city').value.trim(),state:$('#state').value,date:Date.now()};
+ try{sessionStorage.setItem('cc-order',JSON.stringify(order));sessionStorage.removeItem('cc-co')}catch(e){}
+ clear();setCoupon('');location.href='thank-you.html'};
+}
+}
+</script>
+</body>
+</html>

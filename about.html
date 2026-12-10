@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our story · cultchick skincare</title>
+<meta name="description" content="The cultchick story: how a shelf of ten bottles became three essentials. Cleanse, treat, protect.">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* =========================================================
+   OUR STORY: a scroll-told story in six chapters.
+   Each chapter is a tall section whose stage sticks to the screen while the scroll plays it.
+   00 opening · 01 the shelf · 02 the question · 03 the name · 04 the three · 05 the promise · 06 the invitation
+   Brand story: the founder's own words can replace the narration in chapters 00–02 before launch.
+   ========================================================= */
+.story{position:relative;z-index:1}
+.ch{position:relative}
+.stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden;display:grid;place-items:center}
+.ch.dk .stage{background:var(--night);color:#efeef3}
+.ch.lt .stage{background:var(--bg);color:var(--ink)}
+.chno{position:absolute;left:max(5vw,20px);top:clamp(96px,13vh,130px);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua-d);display:flex;align-items:center;gap:12px}
+.ch.dk .chno{color:var(--aqua)}
+.chno::before{content:"";width:34px;height:1px;background:currentColor}
+.w{display:inline-block;opacity:.12;transition:opacity .25s,color .25s}
+.w.on{opacity:1}
+.cue{position:absolute;left:50%;bottom:34px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7d7d87}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--aqua),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* 00 opening */
+#c0{height:220vh}
+#c0 .open{max-width:min(1100px,90vw);text-align:center}
+#c0 .small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:26px;opacity:0;transition:opacity .8s}
+#c0.go .small{opacity:1}
+#c0 h1{font-size:clamp(46px,8vw,128px);line-height:.95;letter-spacing:-.02em}
+#c0 h1 em{color:var(--aqua)}
+
+/* 01 the shelf */
+#c1{height:400vh}
+.shelfrow{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.4vw,22px);height:clamp(150px,30vh,260px);margin-top:3vh}
+.shelfrow::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-10px;height:10px;border-radius:6px;background:linear-gradient(#d8d7de,#c9c8cf);box-shadow:0 18px 30px -12px rgba(18,18,20,.35)}
+.sb{position:relative;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+.sb img{height:calc(var(--h)*clamp(150px,30vh,260px));width:auto;display:block;filter:drop-shadow(0 10px 10px rgba(18,18,20,.18))}
+.sb span{position:absolute;top:-30px;font-size:11px;font-weight:700;letter-spacing:.06em;white-space:nowrap;padding:5px 9px;border-radius:999px;background:var(--paper);box-shadow:0 6px 16px -8px rgba(18,18,20,.3);opacity:0;transform:translateY(6px);transition:.4s}
+.sb.lab span{opacity:1;transform:none}
+.shelfcap{position:absolute;left:0;right:0;top:calc(50% + clamp(120px,22vh,200px));text-align:center;font-family:"Cormorant Garamond",serif;font-size:clamp(30px,4vw,58px);line-height:1.1;padding:0 6vw}
+.shelfcap span{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.shelfcap span.on{opacity:1;transform:none}
+.shelfcap em{color:var(--aqua-d)}
+.shelftitle{position:absolute;top:clamp(140px,20vh,190px);left:0;right:0;text-align:center;font-size:clamp(15px,1.3vw,18px);color:var(--muted)}
+.shelftitle b{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,4vw,56px);font-weight:500;color:var(--ink);display:block;line-height:1.05;margin-top:6px}
+
+/* 02 the question */
+#c2{height:280vh}
+#c2 .q{max-width:min(1150px,90vw);text-align:center}
+#c2 .q small{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8d8d97;margin-bottom:24px}
+#c2 h2{font-size:clamp(48px,8.4vw,136px);line-height:.95;letter-spacing:-.02em}
+#c2 h2 .w.hot.on{color:var(--aqua)}
+.slots{display:flex;justify-content:center;gap:clamp(20px,4vw,60px);margin-top:clamp(30px,6vh,60px)}
+.slot{width:clamp(70px,9vw,120px);aspect-ratio:.42;border-radius:40px 40px 18px 18px;border:1.5px dashed rgba(154,211,209,.55);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:42px;color:var(--aqua);opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.34,1.4,.5,1)}
+.slot.on{opacity:1;transform:none}
+
+/* 03 the name */
+#c3{height:300vh}
+.dict{width:min(1100px,90vw);display:grid;gap:clamp(18px,4vh,40px)}
+.entry{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4vw;align-items:end;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.entry.on{opacity:1;transform:none}
+.entry .word{font-family:"Cormorant Garamond",serif;font-size:clamp(70px,11vw,180px);line-height:.8;letter-spacing:-.03em}
+.entry .def{padding-bottom:1.2vw;border-bottom:1px solid var(--line)}
+.entry .def i{font-family:"Cormorant Garamond",serif;font-size:clamp(18px,1.6vw,22px);color:var(--muted)}
+.entry .def p{font-size:clamp(17px,1.5vw,21px);margin-top:6px;max-width:28em}
+.entry .def b{color:var(--aqua-d);font-weight:600}
+.merge{text-align:center;opacity:0;transform:scale(.94);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);margin-top:2vh}
+.merge.on{opacity:1;transform:none}
+.merge .word{font-family:"Cormorant Garamond",serif;font-size:clamp(60px,9vw,150px);line-height:.9;color:var(--aqua-d)}
+.merge p{font-size:clamp(16px,1.4vw,20px);color:var(--muted);margin-top:10px}
+
+/* 04 the three */
+#c4{height:420vh}
+#c4 .stage{background:radial-gradient(ellipse 70% 60% at 50% 70%,rgba(154,211,209,.16),transparent 70%),var(--night)}
+.three{width:min(1100px,92vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,46px);align-items:end}
+.t3{display:flex;flex-direction:column;align-items:center;text-align:center}
+.t3 .pod{position:relative;width:100%;height:clamp(220px,42vh,420px);display:flex;align-items:flex-end;justify-content:center}
+.t3 .pod::before{content:"";position:absolute;left:50%;bottom:0;width:min(78%,200px);height:86%;translate:-50% 0;border-radius:60px 60px 22px 22px;border:1.5px dashed rgba(154,211,209,.45);transition:border-color .6s,background .6s,box-shadow .6s}
+.t3.in .pod::before{border-style:solid;border-color:rgba(154,211,209,.5);background:radial-gradient(ellipse at 50% 80%,rgba(154,211,209,.22),transparent 70%);box-shadow:0 30px 70px -30px rgba(154,211,209,.6)}
+.t3 .pod img{position:relative;height:92%;width:auto;max-width:none;filter:drop-shadow(0 24px 22px rgba(0,0,0,.5));will-change:transform,opacity;margin-bottom:4%}
+.t3 .meta{margin-top:20px;opacity:0;transform:translateY(16px);transition:opacity .6s .15s,transform .7s .15s cubic-bezier(.2,.8,.2,1)}
+.t3.in .meta{opacity:1;transform:none}
+.t3 .meta small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.t3 .meta h3{font-size:clamp(26px,2.6vw,38px);margin:6px 0 4px;color:#fff}
+.t3 .meta p{font-size:14px;color:#a9a9b3}
+.t3 .meta .fact{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:999px;background:rgba(154,211,209,.12);color:var(--aqua);font-size:12px;font-weight:600}
+.threecap{position:absolute;left:0;right:0;bottom:clamp(30px,6vh,60px);text-align:center;font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3vw,44px);opacity:0;transform:translateY(16px);transition:opacity .7s,transform .8s}
+.threecap.on{opacity:1;transform:none}
+.threecap em{color:var(--aqua)}
+
+/* 05 the promise */
+#c5{height:300vh}
+.prom{width:min(1150px,90vw)}
+.prom h2{font-size:clamp(40px,5.4vw,84px);text-align:center;line-height:1}
+.prom h2 em{color:var(--aqua-d)}
+.prom > p{text-align:center;color:var(--muted);max-width:34em;margin:16px auto 0;font-size:clamp(15px,1.3vw,18px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);margin-top:clamp(30px,6vh,56px);perspective:1200px}
+.pcard2{position:relative;aspect-ratio:.82;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .9s cubic-bezier(.34,1.3,.5,1)}
+.pcard2.on{transform:none}
+.pcard2 > div{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.8vw,26px)}
+.pcard2 .f{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -30px rgba(18,18,20,.4)}
+.pcard2 .b{background:var(--night);transform:rotateY(180deg);display:grid;place-items:center}
+.pcard2 .b img{width:40%;opacity:.8;filter:invert(1)}
+.pcard2 svg{width:clamp(34px,3.4vw,46px);height:auto;fill:none;stroke:var(--aqua-d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pcard2 h3{font-size:clamp(22px,2.1vw,30px);line-height:1.05}
+.pcard2 p{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 06 the invitation */
+#c6 .stage{position:relative;height:auto;min-height:100vh;padding:120px 0 100px}
+#c6 .inv{text-align:center;max-width:min(1000px,90vw)}
+#c6 .inv .mono{width:62px;margin:0 auto 26px;filter:invert(1);opacity:.85}
+#c6 h2{font-size:clamp(48px,8vw,130px);line-height:.92}
+#c6 h2 em{color:var(--aqua)}
+#c6 p{color:#a9a9b3;max-width:30em;margin:22px auto 32px;font-size:clamp(15px,1.3vw,18px)}
+#c6 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#c6 .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+
+/* chapter rail (desktop) + top bar (mobile) */
+.rail{position:fixed;z-index:60;left:22px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .4s}
+.rail.on{opacity:1}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8d8d97}
+.rail a i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:.3s}
+.rail a span{opacity:0;transform:translateX(-6px);transition:.3s}
+.rail:hover a span,.rail a.on span{opacity:1;transform:none}
+.rail a.on{color:var(--aqua-d)}
+.rail a.on i{background:currentColor;transform:scale(1.3)}
+.rail.dk a{color:#6d6d77}.rail.dk a.on{color:var(--aqua)}
+.topbar{position:fixed;z-index:61;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--aqua);display:none}
+
+@media(max-width:900px){
+ .rail{display:none}.topbar{display:block}
+ .entry{grid-template-columns:1fr;gap:8px}
+ .entry .def{padding-bottom:12px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pcard2{aspect-ratio:1}
+}
+@media(max-width:640px){
+ .shelfrow{display:grid;grid-template-columns:repeat(5,auto);justify-content:center;align-items:end;row-gap:34px;height:auto}
+ .shelfrow::after{display:none}
+ .sb img{height:calc(var(--h)*110px)}
+ .sb span{display:none}
+ .shelfcap{top:auto;bottom:12vh}
+ .shelftitle{top:110px}
+ .three{gap:8px}
+ .t3 .pod{height:clamp(180px,34vh,280px)}
+ .t3 .meta p{display:none}
+ .t3 .meta h3{font-size:20px}
+ .t3 .meta .fact{font-size:10.5px;padding:5px 8px}
+ .threecap{font-size:24px;padding:0 5vw}
+ .chno{top:84px}
+}
+/* reduced motion: no pinned scenes, everything simply shown */
+.still .ch{height:auto!important}
+.still .stage{position:relative;height:auto;min-height:100vh;padding:120px 0 80px}
+.still .w{opacity:1}
+</style>
+</head>
+<body data-page="about">
+<div class="topbar" id="topbar" aria-hidden="true"></div>
+<nav class="rail" id="rail" aria-label="Story chapters">
+  <a href="#c1" data-c="c1"><i></i><span>01 The shelf</span></a>
+  <a href="#c2" data-c="c2"><i></i><span>02 The question</span></a>
+  <a href="#c3" data-c="c3"><i></i><span>03 The name</span></a>
+  <a href="#c4" data-c="c4"><i></i><span>04 The three</span></a>
+  <a href="#c5" data-c="c5"><i></i><span>05 The promise</span></a>
+  <a href="#c6" data-c="c6"><i></i><span>06 You</span></a>
+</nav>
+
+<main class="story" id="story">
+  <!-- 00 · opening -->
+  <section class="ch dk" id="c0" data-tone="dk">
+    <div class="stage">
+      <div class="open">
+        <div class="small">The cultchick story</div>
+        <h1 class="words" data-words>It started with a <em>shelf.</em></h1>
+      </div>
+      <div class="cue" aria-hidden="true">Scroll<i></i></div>
+    </div>
+  </section>
+
+  <!-- 01 · the shelf -->
+  <section class="ch lt" id="c1" data-tone="lt" aria-label="Chapter one: the shelf">
+    <div class="stage">
+      <div class="chno">01 · The shelf</div>
+      <div class="shelftitle">You know this shelf.<b>Ten bottles, one face.</b></div>
+      <div class="shelfrow" id="shelfrow"></div>
+      <div class="shelfcap" id="shelfcap"><span>Ten steps.</span> <span>Half of them skipped.</span> <span><em>None of them sure.</em></span></div>
+    </div>
+  </section>
+
+  <!-- 02 · the question -->
+  <section class="ch dk" id="c2" data-tone="dk" aria-label="Chapter two: the question">
+    <div class="stage">
+      <div class="chno">02 · The question</div>
+      <div class="q">
+        <small>So we asked one question</small>
+        <h2 class="words" data-words data-hot="need?">What does skin <span>really</span> need?</h2>
+        <div class="slots" id="slots"><div class="slot">?</div><div class="slot">?</div><div class="slot">?</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · the name -->
+  <section class="ch lt" id="c3" data-tone="lt" aria-label="Chapter three: the name">
+    <div class="stage">
+      <div class="chno">03 · The name</div>
+      <div class="dict">
+        <div class="entry" id="e1"><div class="word">cult</div><div class="def"><i>(n.) from the Latin <b>cultus</b></i><p>to care for, to tend, to <b>cultivate</b>. The same root as <i>culture</i>.</p></div></div>
+        <div class="entry" id="e2"><div class="word"><em>chick</em></div><div class="def"><i>(n.) informal</i><p>the one who knows what works, and refuses ten steps when <b>three</b> will do.</p></div></div>
+        <div class="merge" id="e3"><div class="word">cultchick</div><p>The art of cultivating skin, the simple way.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · the three -->
+  <section class="ch dk" id="c4" data-tone="dk" aria-label="Chapter four: the three">
+    <div class="stage">
+      <div class="chno">04 · The three</div>
+      <div class="three" id="three">
+        <a class="t3" href="product.html?p=cleanser" style="text-decoration:none"><div class="pod"><img src="img/cut/cleanser.png" alt="Acne Control Gentle Cleanser"></div><div class="meta"><small>01 · Cleanse</small><h3>Keep it clean.</h3><p>Acne Control Gentle Cleanser</p><span class="fact">Acne control · 100 ml</span></div></a>
+        <a class="t3" href="product.html?p=serum" style="text-decoration:none"><div class="pod"><img src="img/cut/serum.png" alt="Anti Pigmentation Serum"></div><div class="meta"><small>02 · Treat</small><h3>Treat what bothers you.</h3><p>Anti Pigmentation Serum</p><span class="fact">3% Tranexamic acid</span></div></a>
+        <a class="t3" href="product.html?p=spf" style="text-decoration:none"><div class="pod"><img src="img/cut/spf.png" alt="Sunscreen SPF 50 PA++++"></div><div class="meta"><small>03 · Protect</small><h3>Protect it daily.</h3><p>Sunscreen SPF 50 PA++++</p><span class="fact">SPF 50 · PA++++</span></div></a>
+      </div>
+      <div class="threecap" id="threecap">Cleanse. Treat. Protect. <em>Two minutes,</em> twice a day.</div>
+    </div>
+  </section>
+
+  <!-- 05 · the promise -->
+  <section class="ch lt" id="c5" data-tone="lt" aria-label="Chapter five: the promise">
+    <div class="stage">
+      <div class="chno">05 · The promise</div>
+      <div class="prom">
+        <h2>Honest labels. <em>No miracles.</em></h2>
+        <p>We tell you what each product does and what's in it, in plain words. If something doesn't suit your skin, our 30-day returns have you covered.</p>
+        <!-- Trust claims: confirm each one with the client before launch -->
+        <div class="cards" id="cards">
+          <div class="pcard2"><div class="f"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Dermatologically tested</h3><p>Checked on skin before it reaches yours.</p></div></div><div class="b"><img src="img/mono.png" alt=""></div></div>
+          <div class="pcard2"><div class="f"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><div><h3>Cruelty-free</h3><p>Never tested on animals.</p></div></div><div class="b"><img src="img/mono.png" alt=""></div></div>
+          <div class="pcard2"><div class="f"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 5l14 14"/></svg><div><h3>Paraben-free</h3><p>Left out on purpose.</p></div></div><div class="b"><img src="img/mono.png" alt=""></div></div>
+          <div class="pcard2"><div class="f"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><div><h3>Made in India</h3><p>Proudly made at home.</p></div></div><div class="b"><img src="img/mono.png" alt=""></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · the invitation -->
+  <section class="ch dk" id="c6" data-tone="dk" aria-label="Chapter six: you">
+    <div class="stage">
+      <div class="chno">06 · You</div>
+      <div class="inv rv">
+        <img class="mono" src="img/mono.png" alt="">
+        <h2>Three bottles.<br>Two minutes.<br><em>One cult.</em></h2>
+        <p>Start with the full ritual, or let the routine finder pick what your skin needs.</p>
+        <div class="acts"><a class="btn light" href="product.html?p=ritual" id="ritBtn">Shop the ritual</a><a class="btn line" href="index.html#finder">Find my routine</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,money,P}=CC;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+const easeOut=t=>1-Math.pow(1-t,3),back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+$('#ritBtn').textContent=`Shop the ritual · ${money(P.ritual.price)}`;
+if(reduce)document.documentElement.classList.add('still');
+
+/* split headings into words that light up with the scroll */
+$$('[data-words]').forEach(h=>{const hot=(h.dataset.hot||'').split(' ');
+ const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const s=document.createElement('span');s.className='w'+(hot.includes(t)?' hot':'');s.textContent=t;f.appendChild(s)});c.replaceWith(f)}else walk(c)});walk(h)});
+const lightWords=(h,p)=>{const ws=h.querySelectorAll('.w');ws.forEach((w,i)=>w.classList.toggle('on',reduce||p>i/ws.length))};
+
+/* 01 · the shelf: ten bottles, labelled, then they fall away */
+const TEN=[['toner','Toner',333],['essence','Essence',304],['ampoule','Ampoule',235],['serum','Serum',259],['eye','Eye cream',252],['gel','Gel',273],['cream','Cream',133],['oil','Face oil',260],['mist','Mist',296],['mask','Mask',129]];
+const row=$('#shelfrow');row.innerHTML=TEN.map(([f,l,h])=>`<div class="sb" style="--h:${(h/333).toFixed(3)}"><span>${l}</span><img src="img/shelf/${f}.png" alt="${l}"></div>`).join('');
+const sbs=[...row.querySelectorAll('.sb')],caps=$$('#shelfcap span'),spin=TEN.map(()=>(Math.random()-.5)*80),drift=TEN.map(()=>(Math.random()-.5)*160);
+
+/* chapters */
+const C=['c0','c1','c2','c3','c4','c5','c6'].map(id=>document.getElementById(id));
+const prog=el=>{const r=el.getBoundingClientRect(),run=el.offsetHeight-innerHeight;return run>0?clamp(-r.top/run):(r.top<innerHeight*.6?1:0)};
+const t3=$$('.t3'),cards=$$('.pcard2'),slots=$$('.slot');
+
+function scene(){
+ /* 00 */
+ const p0=prog(C[0]);C[0].classList.toggle('go',p0>0||scrollY<10);lightWords($('#c0 h1'),reduce?1:lerp(.15,1.05,seg(p0,0,.7)));
+ /* 01 */
+ const p1=reduce?.62:prog(C[1]);
+ sbs.forEach((b,i)=>{const a=seg(p1,.04+i*.035,.1+i*.035),f=seg(p1,.66+i*.025,.8+i*.025);
+  b.classList.toggle('lab',a>.9&&f<.05);
+  b.style.opacity=reduce?1:(a*(1-f)).toFixed(3);
+  b.style.transform=reduce?'none':`translate(${(drift[i]*f).toFixed(1)}px,${(lerp(40,0,easeOut(a))+f*f*innerHeight*.7).toFixed(1)}px) rotate(${(spin[i]*f).toFixed(1)}deg)`});
+ caps.forEach((c,i)=>c.classList.toggle('on',p1>.46+i*.06&&p1<.9));
+ /* 02 */
+ const p2=reduce?1:prog(C[2]);lightWords($('#c2 h2'),seg(p2,.05,.55));slots.forEach((s,i)=>s.classList.toggle('on',p2>.62+i*.07));
+ /* 03 */
+ const p3=reduce?1:prog(C[3]);$('#e1').classList.toggle('on',p3>.08);$('#e2').classList.toggle('on',p3>.36);$('#e3').classList.toggle('on',p3>.66);
+ /* 04: each bottle drops into its pod */
+ const p4=reduce?1:prog(C[4]);
+ t3.forEach((t,i)=>{const d=seg(p4,.08+i*.22,.26+i*.22),img=t.querySelector('img');t.classList.toggle('in',d>.98);
+  img.style.opacity=reduce?1:Math.min(1,d*3).toFixed(2);img.style.transform=reduce?'none':`translateY(${(lerp(-innerHeight*.75,0,back(d))).toFixed(1)}px) rotate(${lerp(i===1?0:(i?14:-14),0,easeOut(d)).toFixed(1)}deg)`});
+ $('#threecap').classList.toggle('on',p4>.8);
+ /* 05: cards turn over one by one */
+ const p5=reduce?1:prog(C[5]);cards.forEach((c,i)=>c.classList.toggle('on',p5>.2+i*.12));
+ /* rail + top bar */
+ const tot=clamp(scrollY/(document.documentElement.scrollHeight-innerHeight));$('#topbar').style.transform=`scaleX(${tot})`;
+ let cur=null;C.slice(1).forEach(c=>{const r=c.getBoundingClientRect();if(r.top<=innerHeight*.5&&r.bottom>innerHeight*.5)cur=c});
+ const rail=$('#rail');rail.classList.toggle('on',!!cur||prog(C[0])>.5);
+ const tone=(cur||C[0]).dataset.tone;rail.classList.toggle('dk',tone==='dk');
+ rail.querySelectorAll('a').forEach(a=>a.classList.toggle('on',cur&&a.dataset.c===cur.id));
+}
+let tk=false;const run=()=>{tk=false;scene()};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();
+/* rail clicks jump to the start of the chapter's story */
+$$('#rail a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.c);scrollTo({top:t.offsetTop+(t.id==='c6'?0:innerHeight*.15),behavior:reduce?'auto':'smooth'})}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who we are · cultchick skincare</title>
+<meta name="description" content="Who we are: the people who said no to ten steps. cultchick is skincare cut down to three essentials. Cleanse, treat, protect.">
+<link rel="icon" href="img/mono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* =========================================================
+   WHO WE ARE: a scroll-told page. Tall sections hold a sticky full-screen stage; the scroll drives each scene.
+   01 hero (the skin "switches on") · 02 purpose · 03 the line · 04 the three · 05 the promise · 06 switch on
+   ========================================================= */
+.wwa{--deep:#0b1716;--teal:#123432;--glow:#cfeeed}
+.wwa{position:relative;z-index:1;background:var(--deep);color:#eef4f3}
+.disp{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:none;letter-spacing:-.005em;line-height:.92;margin:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.sec{position:relative}
+.stage{position:sticky;top:0;height:100vh;min-height:560px;overflow:hidden}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:200;background:var(--deep,#0b1716);color:#eef4f3;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+.loader.done{opacity:0;visibility:hidden}
+.loader div{text-align:center}
+.loader small{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--aqua);margin-bottom:14px}
+.loader b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(56px,9vw,120px);line-height:1}
+.loader i{display:block;height:2px;width:min(260px,60vw);margin:18px auto 0;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.loader i::after{content:"";position:absolute;inset:0;background:var(--aqua);transform:scaleX(var(--p,0));transform-origin:0 50%}
+
+/* reading progress */
+.prog{position:fixed;z-index:70;left:0;top:0;height:3px;width:100%;background:var(--aqua);transform-origin:0 50%;transform:scaleX(0)}
+
+/* 01 hero */
+#s1{height:420vh}
+#s1 .fill{transform-origin:50% 40%;will-change:transform,filter}
+#s1 .glow{background:radial-gradient(circle at 50% 38%,rgba(207,238,237,.55),rgba(154,211,209,.12) 32%,transparent 62%);mix-blend-mode:screen;opacity:0}
+#s1 .tint{background:linear-gradient(180deg,rgba(11,23,22,.55),rgba(11,23,22,.15) 40%,rgba(11,23,22,.75))}
+.hero-a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4vw;will-change:transform,opacity}
+.hero-a .eyebrow{color:var(--aqua);margin-bottom:18px}
+.hero-a h1{font-size:clamp(78px,15.5vw,250px);color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.35)}
+.hero-a p{font-size:clamp(16px,1.6vw,22px);margin-top:18px;color:#e4efee}
+.hero-b{position:absolute;left:max(6vw,20px);top:50%;translate:0 -50%;max-width:min(560px,86vw)}
+.hero-b h2{font-size:clamp(54px,7.4vw,118px);color:#fff}
+.hero-b p{font-size:clamp(16px,1.35vw,20px);line-height:1.55;margin-top:22px;max-width:24em;color:#e4efee}
+.stat{position:absolute;max-width:min(430px,80vw)}
+.stat b{font-family:Anton,Impact,sans-serif;font-weight:400;display:block;font-size:clamp(54px,6.4vw,104px);line-height:1;color:#fff}
+.stat > span{display:block;font-size:clamp(15px,1.25vw,19px);line-height:1.5;margin-top:8px;color:#e4efee}
+#st1{right:max(6vw,20px);top:16vh}
+#st2{left:max(6vw,20px);bottom:9vh;max-width:min(640px,86vw)}
+.cue{position:absolute;left:50%;bottom:30px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#cfdedd}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--aqua),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* line-by-line reveal: words rise out of a mask */
+.rise .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.rise .wd > span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.rise.on .wd > span{transform:none}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.fade.on{opacity:1;transform:none}
+
+/* 02 purpose */
+#s2{height:360vh}
+#s2 .fill{will-change:transform,filter}
+#s2 .tint{background:linear-gradient(90deg,rgba(6,14,13,.92) 0%,rgba(6,14,13,.62) 45%,rgba(6,14,13,.2) 100%)}
+.ph{position:absolute;left:max(6vw,20px);top:50%;translate:0 -50%;max-width:min(620px,86vw)}
+.ph h2{font-size:clamp(56px,7.6vw,124px);color:#fff}
+.ph p{font-size:clamp(16px,1.4vw,21px);line-height:1.55;margin-top:22px;color:#dbe7e6;max-width:24em}
+.ph h2 em{font-style:normal;color:var(--aqua)}
+
+/* 03 the line */
+#s3{height:460vh;background:#060d0c}
+#s3 .stage{display:grid;place-items:center}
+.orb{position:absolute;left:50%;top:50%;width:min(78vh,86vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(154,211,209,.18),0 0 120px 10px rgba(154,211,209,.12);will-change:transform}
+.orb img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.9)}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,transparent 35%,rgba(6,13,12,.85) 75%)}
+.blurline{position:absolute;top:13vh;left:0;right:0;text-align:center;padding:0 6vw;font-size:clamp(34px,4.6vw,72px);color:#fff;will-change:filter,opacity}
+.marquee{position:absolute;left:0;top:50%;translate:0 -50%;white-space:nowrap;font-size:clamp(70px,10vw,170px);color:#fff;will-change:transform;text-shadow:0 8px 40px rgba(0,0,0,.4)}
+.marquee em{font-style:normal;color:var(--aqua)}
+.linecap{position:absolute;bottom:9vh;left:0;right:0;text-align:center;padding:0 8vw;font-size:clamp(15px,1.3vw,19px);color:#c9d8d7;max-width:none}
+.linecap b{color:#fff;font-weight:600}
+
+/* 04 the three: sticky photo, chapters scroll past */
+#s4{background:var(--teal);padding:clamp(90px,16vh,160px) 0 0}
+.s4head{text-align:center;padding:0 6vw clamp(40px,8vh,90px)}
+.s4head .eyebrow{color:var(--aqua)}
+.s4head h2{font-size:clamp(54px,8vw,132px);color:#fff;margin-top:16px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.split .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.split .pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.split .pin img.on{opacity:1;transform:none}
+.split .pin .num{position:absolute;left:28px;bottom:24px;font-family:Anton,Impact,sans-serif;font-size:clamp(70px,9vw,140px);line-height:1;color:rgba(255,255,255,.92);mix-blend-mode:difference}
+.chap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh max(6vw,22px)}
+.chap .eyebrow{color:var(--aqua)}
+.chap .cimg{display:none;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin-bottom:26px}
+.chap h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,5.6vw,92px);line-height:.95;color:#fff;margin-top:14px}
+.chap p{font-size:clamp(16px,1.35vw,20px);line-height:1.6;color:#d4e3e2;margin-top:20px;max-width:26em}
+.chap .fact{display:inline-block;margin-top:22px;padding:8px 14px;border-radius:999px;background:rgba(154,211,209,.14);color:var(--aqua);font-size:13px;font-weight:600;width:fit-content;max-width:100%}
+.chap .more{margin-top:26px;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);width:max-content;padding-bottom:3px}
+.chap .more:hover{border-color:var(--aqua);color:var(--aqua)}
+
+/* 05 the promise */
+#s5{background:var(--bg);color:var(--ink);padding:clamp(100px,18vh,180px) max(6vw,22px)}
+.prom{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.prom h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(56px,7vw,116px);line-height:.92}
+.prom h2 em{font-style:normal;color:var(--aqua-d)}
+.prom .lead{font-size:clamp(16px,1.4vw,20px);line-height:1.6;color:var(--muted);margin-top:24px;max-width:26em}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:clamp(18px,3vh,28px) 0;border-bottom:1px solid var(--line);align-items:baseline}
+.plist .n{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,2.4vw,38px);color:var(--aqua-d);line-height:1}
+.plist h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,2.6vw,42px);line-height:1;letter-spacing:0}
+.plist p{font-size:15px;color:var(--muted);margin-top:6px}
+
+/* 06 switch on */
+#s6{height:300vh}
+#s6 .stage{display:grid;place-items:center;text-align:center;background:var(--deep);transition:none}
+#s6 .lamp{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(207,238,237,.9),rgba(154,211,209,.35) 40%,transparent 75%);opacity:0}
+.end{position:relative;max-width:min(1000px,90vw);padding:0 4vw}
+.end h2{font-size:clamp(60px,10vw,170px);color:#fff;transition:color .5s}
+.end p{font-size:clamp(16px,1.4vw,21px);margin:22px auto 30px;max-width:28em;color:#cfdedd;transition:color .5s}
+.end .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.end .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+#s6.lit .end h2{color:var(--ink)}
+#s6.lit .end p{color:#2d3a39}
+#s6.lit .end .btn.line{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(18,18,20,.35)}
+.switch{display:inline-flex;align-items:center;gap:12px;margin-bottom:34px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#cfdedd;transition:color .5s}
+.switch i{position:relative;width:58px;height:30px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:background .5s}
+.switch i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .5s cubic-bezier(.34,1.4,.5,1)}
+#s6.lit .switch{color:var(--aqua-d)}
+#s6.lit .switch i{background:var(--aqua-d)}
+#s6.lit .switch i::after{transform:translateX(28px)}
+
+@media(max-width:900px){
+ .split{grid-template-columns:1fr}
+ .split .pin{display:none}
+ .chap{min-height:0;padding:7vh max(6vw,22px) 9vh}
+ .chap .cimg{display:block}
+ .prom{grid-template-columns:1fr}
+ #st1,#st2{top:auto;right:auto;left:max(6vw,20px);bottom:12vh}
+}
+@media(max-width:640px){
+ .hero-b{top:auto;bottom:12vh;translate:none}
+ .stat b{font-size:56px}
+ .plist li{grid-template-columns:48px minmax(0,1fr)}
+ .orb{width:92vw}
+}
+/* reduced motion: no pinned scenes, everything shown */
+.still .sec{height:auto!important}
+.still .stage{position:relative;height:auto;min-height:100vh}
+.still .hero-a,.still .hero-b,.still .stat,.still .ph,.still .blurline,.still .linecap{position:relative;inset:auto;left:auto;top:auto;right:auto;bottom:auto;translate:none;opacity:1!important;transform:none!important;filter:none!important;padding:40px 6vw}
+.still #s1 .stage{padding:120px 0 60px}
+.still .marquee{position:relative;translate:none;white-space:normal;transform:none!important;text-align:center;padding:30px 6vw;font-size:clamp(48px,8vw,120px)}
+.still .rise .wd > span{transform:none}
+.still .fade{opacity:1;transform:none}
+</style>
+</head>
+<body data-page="who">
+<div class="loader" id="loader" aria-hidden="true"><div><small>cultchick · who we are</small><b id="ldN">0%</b><i id="ldBar"></i></div></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<main class="wwa" id="wwa">
+  <!-- 01 · hero: the face "switches on" as you scroll, then the story starts -->
+  <section class="sec" id="s1" aria-label="Who we are">
+    <div class="stage">
+      <img class="fill" id="heroImg" src="img/punch.webp" alt="A woman with her eyes closed, face in the sun">
+      <div class="shade tint"></div>
+      <div class="shade glow" id="heroGlow"></div>
+      <div class="hero-a" id="heroA">
+        <div class="eyebrow">Skincare · Science · Confidence</div>
+        <h1 class="disp">WHO WE ARE</h1>
+        <p>We said no to ten steps. Three were enough.</p>
+      </div>
+      <div class="hero-b">
+        <h2 class="disp rise" id="heroH">Skin is never just skin.</h2>
+        <p class="fade" id="heroP">It's the first thing you see in the morning and the last thing you look after at night. We think caring for it should feel simple, not like homework.</p>
+      </div>
+      <div class="stat fade" id="st1"><b><span data-count="10" data-to="3">10</span> steps</b><span>That's what most shelves ask for. We cut it down to three.</span></div>
+      <div class="stat fade" id="st2"><b><span data-count="0" data-to="2">0</span> minutes</b><span>Cleanse, treat, protect. Twice a day, and you're out the door.</span></div>
+      <div class="cue" id="cue" aria-hidden="true">Scroll<i></i></div>
+    </div>
+  </section>
+
+  <!-- 02 · purpose: two statements cross-fade over the line-up -->
+  <section class="sec" id="s2" aria-label="Made with a purpose">
+    <div class="stage">
+      <img class="fill" id="s2Img" src="img/lineup.png" alt="The cultchick cleanser, serum and sunscreen with their boxes">
+      <div class="shade tint"></div>
+      <div class="ph" id="ph1">
+        <h2 class="disp rise">Made with a <em>purpose.</em></h2>
+        <p class="fade">Behind every bottle is a reason for it to be on your shelf. If we can't say in one line what it does for your skin, we don't make it.</p>
+      </div>
+      <div class="ph" id="ph2">
+        <h2 class="disp rise">Not ten steps, just in case.</h2>
+        <p class="fade">Most routines are built on "maybe". Ours is built on what skin actually uses: clean it, treat what bothers you, protect it every day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · the line: blurred line sharpens, the ritual slides across the orb -->
+  <section class="sec" id="s3" aria-label="The ritual">
+    <div class="stage">
+      <div class="orb" id="orb"><img src="img/trio.png" alt=""></div>
+      <div class="blurline disp" id="blur">Skincare doesn't have to shout.</div>
+      <div class="marquee disp" id="mq" aria-label="Cleanse, treat, protect. Two minutes, twice a day.">CLEANSE · <em>TREAT</em> · PROTECT · TWO MINUTES, TWICE A DAY · CLEANSE · <em>TREAT</em> · PROTECT</div>
+      <p class="linecap fade" id="lcap">No miracle claims, no fifteen-step charts. <b>Three essentials</b> that work together, and labels that tell you exactly what's inside.</p>
+    </div>
+  </section>
+
+  <!-- 04 · the three -->
+  <section id="s4" aria-label="The three essentials">
+    <div class="s4head">
+      <div class="eyebrow fade" data-io>The three</div>
+      <h2 class="disp rise" data-io>Three steps. Nothing extra.</h2>
+    </div>
+    <div class="split">
+      <div class="pin" aria-hidden="true">
+        <img src="img/foot/2.webp" alt="" class="on" data-k="0">
+        <img src="img/foot/4.webp" alt="" data-k="1">
+        <img src="img/foot/3.webp" alt="" data-k="2">
+        <div class="num" id="pinNum">01</div>
+      </div>
+      <div>
+        <article class="chap" data-k="0">
+          <img class="cimg fade" data-io src="img/foot/2.webp" alt="" loading="lazy">
+          <div class="eyebrow fade" data-io>01 · Cleanse</div>
+          <h3 class="rise" data-io>Keep it clean.</h3>
+          <p class="fade" data-io>A gentle gel cleanser that clears the day away without stripping your skin. Made for skin that breaks out, kind enough for every day.</p>
+          <span class="fact fade" data-io>Acne Control Gentle Cleanser · 100 ml</span>
+          <a class="more fade" data-io href="product.html?p=cleanser">See the cleanser →</a>
+        </article>
+        <article class="chap" data-k="1">
+          <img class="cimg fade" data-io src="img/foot/4.webp" alt="" loading="lazy">
+          <div class="eyebrow fade" data-io>02 · Treat</div>
+          <h3 class="rise" data-io>Treat what bothers you.</h3>
+          <p class="fade" data-io>A lightweight serum for dark spots and uneven tone. A few drops after cleansing, and it gets to work while you get on with your day.</p>
+          <span class="fact fade" data-io>Anti Pigmentation Serum · 3% Tranexamic acid</span>
+          <a class="more fade" data-io href="product.html?p=serum">See the serum →</a>
+        </article>
+        <article class="chap" data-k="2">
+          <img class="cimg fade" data-io src="img/foot/3.webp" alt="" loading="lazy">
+          <div class="eyebrow fade" data-io>03 · Protect</div>
+          <h3 class="rise" data-io>Protect it daily.</h3>
+          <p class="fade" data-io>The step that keeps the other two worth it. Broad-spectrum sun protection that sits light on skin, so you'll actually wear it.</p>
+          <span class="fact fade" data-io>Sunscreen · SPF 50 PA++++</span>
+          <a class="more fade" data-io href="product.html?p=spf">See the sunscreen →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · the promise. Trust claims: confirm each one with the client before launch -->
+  <section id="s5" aria-label="Our promise">
+    <div class="prom">
+      <div>
+        <div class="kicker fade" data-io>Our promise</div>
+        <h2 class="rise" data-io>It's not just about the <em>glow.</em></h2>
+        <p class="lead fade" data-io>It's about trusting what you put on your face. So we keep our labels honest and our promises small enough to keep.</p>
+      </div>
+      <ul class="plist">
+        <li class="fade" data-io><span class="n">01</span><div><h3>Dermatologically tested</h3><p>Checked on skin before it reaches yours.</p></div></li>
+        <li class="fade" data-io><span class="n">02</span><div><h3>Cruelty-free</h3><p>Never tested on animals.</p></div></li>
+        <li class="fade" data-io><span class="n">03</span><div><h3>Paraben-free</h3><p>Left out on purpose.</p></div></li>
+        <li class="fade" data-io><span class="n">04</span><div><h3>Made in India</h3><p>Proudly made at home.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 · switch on: the room lights up as the switch flips -->
+  <section class="sec" id="s6" aria-label="Join us">
+    <div class="stage">
+      <div class="lamp" id="lamp"></div>
+      <div class="end">
+        <div class="switch" aria-hidden="true"><i></i><span id="swTxt">Off</span></div>
+        <h2 class="disp rise" id="endH">Your skin already knows.</h2>
+        <p class="fade" id="endP">Three steps are enough to start listening. Begin with the full ritual, or let the routine finder pick what your skin needs.</p>
+        <div class="acts fade" id="endA"><a class="btn" href="product.html?p=ritual" id="ritBtn">Shop the ritual</a><a class="btn line" href="index.html#finder">Find my routine</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/site.js"></script>
+<script>
+{
+const {$,$$,money,P}=CC;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>1-Math.pow(1-t,3);
+$('#ritBtn').textContent=`Shop the ritual · ${money(P.ritual.price)}`;
+if(reduce)document.documentElement.classList.add('still');
+
+/* loader: counts to 100% while the hero image loads */
+{const ld=$('#loader'),n=$('#ldN'),bar=$('#ldBar'),img=$('#heroImg');let v=0,ready=false;
+ const done=()=>{ready=true};img.complete?done():(img.onload=img.onerror=done);setTimeout(done,2500);
+ const tick=()=>{v=Math.min(ready?100:92,v+(ready?4:1.4));n.textContent=Math.round(v)+'%';bar.style.setProperty('--p',v/100);
+  if(v>=100){ld.classList.add('done');return}requestAnimationFrame(tick)};
+ reduce?ld.classList.add('done'):tick();}
+
+/* split .rise headings into masked words */
+$$('.rise').forEach(h=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();
+  c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}
+   const w=document.createElement('span');w.className='wd';const s=document.createElement('span');s.textContent=t;w.appendChild(s);f.appendChild(w)});c.replaceWith(f)}else walk(c)});
+ walk(h);h.querySelectorAll('.wd > span').forEach((s,i)=>s.style.transitionDelay=(i*.06)+'s')});
+
+/* reveal-on-enter for normal-flow sections */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.25,rootMargin:'0px 0px -8% 0px'});
+$$('[data-io]').forEach((el,i)=>{if(el.classList.contains('fade'))el.style.transitionDelay=((i%5)*.08)+'s';reduce?el.classList.add('on'):io.observe(el)});
+
+/* the three: the photo follows the chapter in view */
+const pins=$$('.split .pin img'),pinNum=$('#pinNum');
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.k;pins.forEach(p=>p.classList.toggle('on',p.dataset.k===k));pinNum.textContent='0'+(+k+1)}}),{threshold:.55});
+$$('.chap').forEach(c=>io2.observe(c));
+
+/* pinned scenes */
+const S=id=>document.getElementById(id);
+const prog=el=>{const r=el.getBoundingClientRect(),run=el.offsetHeight-innerHeight;return run>0?clamp(-r.top/run):0};
+const on=(el,v)=>el.classList.toggle('on',v);
+const counts=$$('[data-count]');
+const heroImg=$('#heroImg'),heroGlow=$('#heroGlow'),heroA=$('#heroA'),s2Img=$('#s2Img'),ph1=$('#ph1'),ph2=$('#ph2'),blur=$('#blur'),mq=$('#mq'),orb=$('#orb');
+
+function scene(){
+ if(reduce){counts.forEach(c=>c.textContent=c.dataset.to);[...$$('.rise'),...$$('.fade')].forEach(e=>e.classList.add('on'));S('s6').classList.add('lit');$('#swTxt').textContent='On';return}
+ /* 01 hero: the light comes up, the title lifts away, the story and the numbers arrive */
+ const p1=prog(S('s1')),light=ease(seg(p1,0,.4));
+ heroImg.style.filter=`brightness(${lerp(.28,1.02,light).toFixed(3)}) saturate(${lerp(.4,1.05,light).toFixed(3)})`;
+ heroImg.style.transform=`scale(${lerp(1.18,1.02,ease(seg(p1,0,1))).toFixed(4)})`;
+ heroGlow.style.opacity=(light*(1-seg(p1,.55,.95)*.5)).toFixed(3);
+ const out=ease(seg(p1,.16,.34));heroA.style.opacity=(1-out).toFixed(3);heroA.style.transform=`translateY(${(-out*18).toFixed(2)}vh) scale(${lerp(1,.92,out).toFixed(3)})`;
+ $('#cue').style.opacity=(1-seg(p1,0,.08)).toFixed(2);
+ const narrow=innerWidth<=900,showB=p1>.36&&p1<(narrow?.54:.97);on($('#heroH'),showB);on($('#heroP'),showB);
+ on($('#st1'),p1>.56&&p1<(narrow?.72:.97));on($('#st2'),p1>(narrow?.74:.7)&&p1<.97);
+ counts.forEach(c=>{const t=ease(seg(p1,c.closest('#st1')?.56:.7,c.closest('#st1')?.72:.86));c.textContent=Math.round(lerp(+c.dataset.count,+c.dataset.to,t))});
+ /* 02 purpose: slow push-in, first statement then the second */
+ const p2=prog(S('s2'));
+ s2Img.style.transform=`scale(${lerp(1.04,1.22,p2).toFixed(4)}) translateX(${lerp(0,-3,p2).toFixed(2)}%)`;
+ s2Img.style.filter=`brightness(${lerp(.75,.45,seg(p2,.45,.6)).toFixed(3)})`;
+ const a=p2>.06&&p2<.46,b=p2>.54;
+ [ph1,ph2].forEach((ph,i)=>{const v=i?b:a;ph.style.opacity=v?1:0;ph.style.transition='opacity .6s';ph.querySelectorAll('.rise,.fade').forEach(e=>on(e,v))});
+ /* 03 the line: blur to sharp, then the words travel across the orb */
+ const p3=prog(S('s3'));
+ const sharp=seg(p3,.02,.3);blur.style.filter=`blur(${lerp(18,0,ease(sharp)).toFixed(2)}px)`;blur.style.opacity=(lerp(.25,1,sharp)*(1-seg(p3,.36,.46))).toFixed(3);
+ const mw=mq.scrollWidth;mq.style.transform=`translateX(${lerp(innerWidth,-mw,seg(p3,.3,.92)).toFixed(1)}px)`;
+ orb.style.transform=`scale(${lerp(.72,1.12,ease(seg(p3,0,.9))).toFixed(4)}) rotate(${lerp(-8,8,p3).toFixed(2)}deg)`;
+ on($('#lcap'),p3>.8);
+ /* 06 switch on */
+ const p6=prog(S('s6')),lit=p6>.42;
+ on($('#endH'),p6>.06);on($('#endP'),p6>.16);on($('#endA'),p6>.24);
+ S('s6').classList.toggle('lit',lit);$('#swTxt').textContent=lit?'On':'Off';
+ $('#lamp').style.opacity=ease(seg(p6,.38,.7)).toFixed(3);
+ S('s6').querySelector('.stage').style.background=`rgb(${[[11,240],[23,239],[22,244]].map(([d,l])=>Math.round(lerp(d,l,ease(seg(p6,.38,.7))))).join(',')})`;
+ /* reading progress */
+ $('#prog').style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight)).toFixed(4)})`;
+}
+let tk=false;const run=()=>{tk=false;scene()};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});addEventListener('resize',run);run();
+}
+</script>
+</body>
+</html>
