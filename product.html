@@ -24,7 +24,8 @@
         <h1 id="pName"></h1>
         <div class="sz" id="pSize"></div>
         <div class="pr" id="pPrice"></div>
-        <div class="tax">Inclusive of all taxes. Free shipping over ₹999.</div>
+        <div class="tax">Inclusive of all taxes.</div>
+        <div id="pOffer"></div>
         <p class="desc" id="pDesc"></p>
         <ul class="ben" id="pBen"></ul>
         <div class="chips" id="pFacts"></div>
@@ -106,7 +107,9 @@ const render=()=>{const s=sub(),u=unit(id,s),was=p.was||(s?p.price:0);
  $('#pPrice').innerHTML=money(u)+(was&&was!==u?`<s>${money(was)}</s>`:'');
  $('#prOnce').innerHTML=money(p.price);$('#prSub').innerHTML=money(unit(id,true))+`<s>${money(p.price)}</s>`;
  $('#qty').textContent=qty;CC.label($('#addBtn'),`Add to bag · ${money(u*qty)}`);
- $('#mbName').innerHTML=`${p.short}<small>${money(u)}${s?' · subscribe':''}</small>`};
+ $('#mbName').innerHTML=`${p.short}<small>${money(u)}${s?' · subscribe':''}</small>`;
+ CC.offerStrip($('#pOffer'),u*qty)};
+document.addEventListener('cc:bag',()=>render());
 $('#ptype').onchange=render;
 $$('.brow [data-q]').forEach(b=>b.onclick=()=>{qty=Math.min(9,Math.max(1,qty+ +b.dataset.q));render()});
 $('#pform').onsubmit=e=>e.preventDefault();

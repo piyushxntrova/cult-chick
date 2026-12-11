@@ -35,10 +35,37 @@
 .trio .shadow{position:absolute;left:6%;right:6%;bottom:2%;height:40px;background:radial-gradient(ellipse at 50% 50%,rgba(18,18,20,.18),transparent 70%)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;align-content:center;gap:0;padding-top:96px}.trio{height:36vh;order:-1}.trio .b2{margin-left:calc(36vh*-.183)}.hero p.lead{margin:16px 0 20px;font-size:16px}}
 
+html.has-ob .hero{padding-top:148px}
+@media(max-width:860px){html.has-ob .hero{padding-top:134px}}
 @media(max-width:860px) and (max-height:760px){.hero{position:relative;height:auto;min-height:100svh;align-content:start;padding-bottom:84px}.trio{height:max(230px,36svh)}.trio .b2{margin-left:calc(max(230px,36svh)*-.183)}}
 
-/* curved sheet */
-.sheet{position:relative;z-index:2;background:var(--bg);border-radius:50% 50% 0 0/clamp(40px,8vw,130px) clamp(40px,8vw,130px) 0 0;box-shadow:0 -40px 70px -40px rgba(18,18,20,.3)}
+/* the range: every product as a card, right under the hero */
+.range{position:relative;z-index:2;background:var(--bg);padding:clamp(56px,7vw,100px) 0;box-shadow:0 -30px 60px -40px rgba(18,18,20,.3)}
+.range .rhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.range h2{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.rcard{display:flex;flex-direction:column;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:14px 14px 16px}
+.rcard .pt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--muted)}
+.rcard .pt i{font-style:normal;padding:4px 8px;background:var(--ink);color:var(--aqua);font-size:11px}
+.rcard .ph{display:flex;align-items:flex-end;justify-content:center;height:clamp(220px,24vw,300px);margin:10px 0 14px}
+.rcard .ph img{max-height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px rgba(18,18,20,.18))}
+.rcard:hover .ph img{transform:translateY(-8px)}
+.rcard .nm{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:auto}
+.rcard .nm a{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1.3}
+.rcard .nm span{font-size:15px;font-weight:600;white-space:nowrap}
+.rcard .nm s{display:block;font-size:12px;font-weight:400;color:var(--muted);text-align:right}
+.rcard .sz{font-size:12px;color:var(--muted);margin:2px 0 12px}
+.rcard .buy{width:100%;min-height:46px;border-radius:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:960px){.rgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 8px;scrollbar-width:none}.rgrid::-webkit-scrollbar{display:none}.rcard{flex:0 0 min(76vw,320px);scroll-snap-align:start}.rcard .ph{height:250px}}
+
+/* section CTAs */
+.scta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.scap .btn{margin-top:16px}
+@media(max-width:560px){.scta .btn{flex:1 1 auto}}
+@media(max-width:760px){.dcard2 .scta{justify-content:center}}
+
+/* story sheet */
+.sheet{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--line)}
 .scene{position:relative;height:320vh}
 .scene.long{height:340vh}
 @media(max-width:760px){.scene{height:220vh}.scene.long{height:240vh}.stage .scap{font-size:14px}.stage .three{height:min(32vh,66vw);top:60%;gap:6vw}.stage #scap2{top:calc(60% + 84px)}.stage .say{top:14%}.stage .sb{height:44vh;top:66%}.stage .pool{top:calc(66% + 22vh + 6px)}}
@@ -184,6 +211,15 @@
  .g-tag.t1{left:3%;top:12%}.g-tag.t2{right:3%;top:44%}.g-tag.t3{left:5%;bottom:16%}
 }
 @media(prefers-reduced-motion:reduce){.g-halo::after{animation:none}}
+/* product carousel inside the spotlight card */
+.gq>*,.g-bottle,.g-big{transition:opacity .35s}
+.grow .card.swap .gq>:not(.g-nav),.grow .card.swap .g-bottle,.grow .card.swap .g-big{opacity:0}
+.g-nav{display:flex;align-items:center;gap:14px;margin-top:26px}
+.g-nav .round{background:#fff}
+.g-dots{display:flex;gap:6px}
+.g-dots button{width:8px;height:8px;padding:0;border-radius:50%;background:rgba(18,18,20,.2);transition:width .3s,background .3s}
+.g-dots button[aria-current="true"]{width:24px;border-radius:4px;background:var(--ink)}
+@media(max-width:860px){.grow .card{display:flex;flex-direction:column}.g-stage{order:-1;width:100%}.grow .gq{padding:4px 22px 28px}.g-nav{justify-content:center}}
 
 /* ritual */
 .ritual{position:relative;z-index:2;background:var(--paper);padding:0 0 clamp(70px,9vw,120px);overflow:hidden;border-top:1px solid var(--line)}
@@ -218,33 +254,6 @@
 .rc h3{font-size:28px;margin:4px 0 6px}
 .rc p{font-size:15px;color:var(--muted)}
 @media(max-width:860px){.ritual .grid{grid-template-columns:1fr}}
-
-/* compare */
-.compare{position:relative;z-index:2;background:var(--bg);padding:clamp(80px,10vw,140px) 0;text-align:center}
-.compare h2{font-size:clamp(42px,5.4vw,74px)}
-.compare .sub{color:var(--muted);margin-top:12px}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:24px;margin-top:56px;text-align:left}
-.vc{border-radius:26px;padding:26px;min-height:450px;display:flex;flex-direction:column;transition:filter 1s,opacity 1s,transform 1s}
-.vc.a{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
-.vc.b{background:var(--night);color:#efeef3;filter:blur(10px);opacity:.4;transform:translateY(30px)}
-.vs.in .vc.b{filter:none;opacity:1;transform:none}
-.vc .viz{height:160px;position:relative;display:flex;align-items:flex-end;justify-content:center}
-.vc .lbl{font-size:12px;font-weight:600;color:var(--muted);margin-top:auto}
-.vc.b .lbl{color:var(--aqua)}
-.vc .num{font-family:"Cormorant Garamond",serif;font-size:80px;line-height:1;margin:4px 0}
-.vc .num small{font-family:Manrope,sans-serif;font-size:15px;margin-left:8px}
-.vc ul{list-style:none;padding:0;margin:12px 0 0;font-size:15px;display:grid;gap:8px}
-.vc li{display:flex;gap:10px}
-.vc.a li::before{content:"–";color:var(--muted)}
-.vc.b li::before{content:"✓";color:var(--aqua)}
-.vc .btn{margin-top:22px}
-.vc.b .viz{height:200px;margin-top:-10px}
-.vc.b .vbowl{position:absolute;left:4%;right:4%;bottom:0;height:62%;border-radius:999px 999px 18px 18px;background:radial-gradient(ellipse at 50% 18%,#ffffff,#e6e5eb 70%);box-shadow:0 30px 60px -24px rgba(154,211,209,.45),inset 0 -20px 40px -24px rgba(18,18,20,.3)}
-.vc.b .viz img{position:relative;width:auto;max-width:none;filter:drop-shadow(0 16px 16px rgba(0,0,0,.35));margin-bottom:6%;transition:transform .5s cubic-bezier(.34,1.4,.5,1)}
-.vc.b .viz .v0{height:78%;margin-right:-4%}.vc.b .viz .v1{height:96%;z-index:2}.vc.b .viz .v2{height:72%;margin-left:-3%}
-.vc.b:hover .viz img{transform:translateY(-8px)}.vc.b:hover .viz .v1{transform:translateY(-14px)}
-.fine{font-size:13px;color:var(--muted);margin-top:28px}
-@media(max-width:720px){.vs{grid-template-columns:minmax(0,1fr)}.vc{min-height:0}}
 
 /* voices: staggered testimonial cards (js/voices.js) */
 .voices{position:relative;z-index:2;background:var(--bg);padding:clamp(40px,6vw,80px) 0 clamp(70px,9vw,120px)}
@@ -314,7 +323,7 @@
     <div class="tag rv"><img src="img/mono.png" alt="">Skincare · Science · Confidence</div>
     <h1 class="rv">Three steps.<br><em class="silver">Real</em> skin.</h1>
     <p class="lead rv">An acne-control cleanser, an anti-pigmentation serum and an SPF 50 PA++++ sunscreen. Everything your skin needs, nothing it doesn't.</p>
-    <div class="cta rv"><a class="btn" href="#shop">Shop the ritual</a><a class="btn line" href="#finder">Find my routine</a></div>
+    <div class="cta rv"><a class="btn" href="product.html?p=ritual">Shop the ritual</a><a class="btn line" href="shop.html">Shop</a></div>
     <!-- Trust badges: confirm each claim with the client before launch -->
     <div class="rv hb"><ul class="badges"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Dermatologically tested</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Cruelty-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 5l14 14"/></svg>Paraben-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Made in India</li></ul></div>
   </div>
@@ -327,6 +336,13 @@
 </header>
 
 <main>
+<section class="range" id="range" aria-labelledby="rangeH">
+  <div class="wrap">
+    <div class="rhead"><h2 id="rangeH">The range</h2><a class="btn line" href="shop.html">Shop all →</a></div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
 <section class="sheet" id="story">
   <div class="scene" id="shelfScene">
     <div class="stage">
@@ -335,7 +351,7 @@
       <div class="plank" id="plank"></div>
       <div class="row10" id="row10"></div>
       <p class="scap" id="scap1"><b>Ten bottles. Ten steps.</b>Toner, essence, serum, ampoule, mist, oil, gel, cream, eye cream, mask. Every single day.</p>
-      <p class="scap" id="scap2"><b>Cleanse · Treat · Protect</b>Three formulas made to layer. Two minutes, morning and night.</p>
+      <p class="scap" id="scap2"><b>Cleanse · Treat · Protect</b>Three formulas made to layer. Two minutes, morning and night.<br><a class="btn" href="product.html?p=ritual">Shop the 3-step ritual</a></p>
       <div class="three" id="three">
         <figure><img decoding="async" class="feather" src="img/cleanser.png" alt="Cleanser"><figcaption><i>01</i>Cleanse</figcaption></figure>
         <figure><img decoding="async" class="feather" src="img/serum.png" alt="Serum"><figcaption><i>02</i>Treat</figcaption></figure>
@@ -347,7 +363,7 @@
   <div class="scene long" id="dropScene">
     <div class="stage" id="dropStage">
       <div class="dcard" id="dcard"><h2>Twist. Lift. <em>Drop.</em></h2><p>3% tranexamic acid, released one drop at a time.</p></div>
-      <div class="dcard2" id="dcard2"><h2>One drop does the <em>work.</em></h2><p>Fades dark spots. Evens skin tone. Brightens complexion.</p></div>
+      <div class="dcard2" id="dcard2"><h2>One drop does the <em>work.</em></h2><p>Fades dark spots. Evens skin tone. Brightens complexion.</p><div class="scta"><a class="btn" href="product.html?p=serum">Shop the serum</a></div></div>
       <div class="pool"></div>
       <div class="sb" id="sb">
         <div class="tube" id="tube"></div>
@@ -374,6 +390,7 @@
         <li data-f="2" tabindex="0"><b>03</b><span>Protect<i>Sunscreen SPF 50 PA++++</i></span><em>50 ml</em></li>
       </ol>
       <small>Key facts from every cultchick label</small>
+      <div class="scta"><a class="btn light" href="product.html?p=ritual">Get all three</a><a class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="shop.html">Shop</a></div>
     </div>
     <div class="orbit" id="orbit">
       <div class="disc">
@@ -392,18 +409,19 @@
 
 <section class="grow" id="growSec">
   <div class="card" id="growCard">
-    <div class="g-big" aria-hidden="true">3<small>%</small></div>
-    <div class="gq">
-      <div class="kicker">Step 02 · The serum</div>
-      <h2>Spots fade.<br><em>Confidence</em> stays.</h2>
-      <p>The Anti Pigmentation Serum works on dark spots and uneven tone, so your skin looks like you, only brighter.</p>
-      <ul class="g-facts"><li><b>3%</b>Tranexamic acid</li><li><b>30 ml</b>1.01 fl oz</li><li><b>AM · PM</b>3–4 drops</li></ul>
-      <div class="g-acts"><button class="btn" data-spin="serum">Meet the serum · 360°</button><button class="btn line" id="gAdd">Add to bag</button></div>
+    <div class="g-big" id="gBig" aria-hidden="true">3<small>%</small></div>
+    <div class="gq" id="gq" aria-live="polite">
+      <div class="kicker" id="gKick">Step 02 · The serum</div>
+      <h2 id="gH">Spots fade.<br><em>Confidence</em> stays.</h2>
+      <p id="gP">The Anti Pigmentation Serum works on dark spots and uneven tone, so your skin looks like you, only brighter.</p>
+      <ul class="g-facts" id="gFacts"></ul>
+      <div class="g-acts"><button class="btn" id="gAdd">Add to bag</button><a class="btn line" id="gView" href="product.html?p=serum">View product</a><button class="btn line" id="gSpin" data-spin="serum">360°</button></div>
+      <div class="g-nav"><button class="round" id="gPrev" aria-label="Previous product">←</button><div class="g-dots" id="gDots"></div><button class="round" id="gNext" aria-label="Next product">→</button></div>
     </div>
     <div class="g-stage" id="gStage">
       <div class="g-halo"></div><div class="g-shadow"></div>
       <img class="g-bottle" id="gBottle" loading="lazy" decoding="async" src="img/cut/serum.png" alt="cultchick Anti Pigmentation Serum">
-      <span class="g-tag t1">Fades dark spots</span><span class="g-tag t2">Evens skin tone</span><span class="g-tag t3">Brightens complexion</span>
+      <span class="g-tag t1"></span><span class="g-tag t2"></span><span class="g-tag t3"></span>
     </div>
   </div>
 </section>
@@ -418,20 +436,9 @@
       <div class="kicker">The ritual</div>
       <h2>Two minutes, <em>twice</em> a day.</h2>
       <div class="ctl"><button class="round" id="prev" aria-label="Previous">←</button><button class="round" id="next" aria-label="Next">→</button></div>
+      <div class="scta"><a class="btn" href="product.html?p=ritual">Start the ritual</a></div>
     </div>
     <div class="cards" id="rcards" tabindex="0" aria-label="Ritual steps"></div>
-  </div>
-</section>
-
-<section class="compare">
-  <div class="wrap">
-    <h2 class="rv">Three bottles vs. <em>the ten-step shelf.</em></h2>
-    <p class="sub rv">More steps isn't better skin. The right three are.</p>
-    <div class="vs" id="vs">
-      <div class="vc a"><div class="viz" id="shelfViz"></div><div class="lbl">The usual shelf</div><div class="num">8–10<small>products</small></div><ul><li>Overlapping actives</li><li>Ten bottles to restock</li><li>Easy to skip steps</li></ul></div>
-      <div class="vc b"><div class="viz"><div class="vbowl"></div><img loading="lazy" decoding="async" src="img/cut/cleanser.png" alt="" class="v0"><img loading="lazy" decoding="async" src="img/cut/serum.png" alt="" class="v1"><img loading="lazy" decoding="async" src="img/cut/spf.png" alt="" class="v2"></div><div class="lbl">cultchick ritual</div><div class="num">3<small>products</small></div><ul><li>Cleanse, treat, protect</li><li>Made to layer together</li><li>Done in two minutes</li></ul><a class="btn light" href="#shop">Make the swap</a></div>
-    </div>
-    <p class="fine">Shelf figures describe a typical multi-step routine.</p>
   </div>
 </section>
 
@@ -440,7 +447,7 @@
     <div class="kicker">Real routines</div>
     <h2>Skin, <em>rewritten.</em></h2>
     <p class="lead">What changes when the whole shelf becomes three bottles, in customers' own words.</p>
-    <a class="btn line" href="#shop" style="margin-top:22px">Make the swap →</a>
+    <div class="scta" style="justify-content:center"><a class="btn" href="product.html?p=ritual">Shop the ritual</a><a class="btn line" href="shop.html">Shop all →</a></div>
   </div>
   <div class="stag" id="stag" role="region" aria-label="Customer testimonials">
     <div class="sc-nav">
@@ -457,38 +464,16 @@
       <div class="kicker">Routine finder</div>
       <h2>Your skin, <em>your</em> routine.</h2>
       <p>Three quick questions and we'll build your morning and night routine from the cultchick shelf.</p>
+      <div class="scta"><a class="btn line" href="shop.html">Skip it, shop all →</a></div>
     </div>
     <div class="quiz rv" id="quiz" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="shop" id="shop">
-  <div class="wrap">
-    <div class="gal">
-      <div class="main"><span class="badge" id="gBadge">Save ₹248</span><img loading="lazy" decoding="async" id="gMain" src="img/lineup-crop.png" alt="Selected product"></div>
-      <div class="thumbs" id="thumbs"></div>
-    </div>
-    <form class="buybox" id="buyForm">
-      <h2>Your whole shelf, <em>in three.</em></h2>
-      <p class="desc">Cleanse, treat and protect with three formulas made to layer. Take the full set or pick what your skin needs.</p>
-      <div class="chips"><span>Acne control</span><span>3% tranexamic acid</span><span>SPF 50 PA++++</span><span>Blue light defense</span></div>
-      <div id="opts"></div>
-      <label class="subq"><input type="checkbox" id="subOn"><span>Subscribe &amp; save 15%<small>Refill every 2 months. Skip, pause or cancel anytime.</small></span></label>
-      <div class="brow">
-        <div class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><output id="qty">1</output><button type="button" data-q="1" aria-label="Increase">+</button></div>
-        <button class="btn" type="submit" id="addBtn">Add to bag</button>
-      </div>
-      <button class="btn express" type="button" id="buyNow">Buy now · express checkout</button>
-      <!-- Trust badges: confirm each claim with the client before launch --><ul class="badges"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Dermatologically tested</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Cruelty-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 5l14 14"/></svg>Paraben-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Made in India</li></ul>
-      <div class="trust"><span>Secure checkout</span><span>Free shipping over ₹999</span><span>30-day returns</span></div>
-      <p class="note">Prices in INR are placeholders until the client confirms them.</p>
-    </form>
-  </div>
-</section>
 
 <section class="faq" id="faq">
   <div class="wrap grid">
-    <h2 class="rv">Good <em>questions.</em></h2>
+    <div class="rv"><h2>Good <em>questions.</em></h2><div class="scta"><a class="btn" href="shop.html">Shop now</a><a class="btn line" href="contact.html">Ask us</a></div></div>
     <div class="rv">
       <details open><summary>What order do I use them in?</summary><p>Cleanser first, then 3–4 drops of serum, then sunscreen as the last step every morning. At night, cleanse and use the serum.</p></details>
       <details><summary>Can I use the serum every day?</summary><p>Yes, morning and/or night after cleansing. Always follow with sunscreen in the day.</p></details>
@@ -527,7 +512,6 @@ const hero=()=>{const p=clamp(scrollY/innerHeight);hb.forEach((b,i)=>{const d=+b
 const ten=[['toner',333],['essence',304],['serum',259],['ampoule',235],['mist',296],['oil',260],['gel',273],['cream',133],['eye',252],['mask',129]].map(([n,h])=>[n,(h/333).toFixed(3)]);
 const mini=([n,r])=>`<img loading="lazy" decoding="async" src="img/shelf/${n}.png" alt="">`;
 $('#row10').innerHTML=ten.map(m=>`<div class="mini" style="--r:${m[1]}">${mini(m)}</div>`).join('');
-$('#shelfViz').innerHTML=`<div class="shviz">${ten.slice(0,8).map(([n,r])=>`<img loading="lazy" decoding="async" src="img/shelf/${n}.png" alt="" style="--r:${r}">`).join('')}</div>`;
 const minis=$$('.mini'),threeFigs=$$('#three figure'),shelfEl=$('#shelfScene');
 const stick=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 const shelf=()=>{const p=stick(shelfEl),m=ease(seg(p,.2,.55)),sw=Math.min(innerWidth*.09,118);
@@ -568,7 +552,33 @@ const formula=()=>{const p=pass(orbit);
  if(mobO.matches)return;const W=orbit.offsetWidth,R=W*.47,th=p*120;chips.forEach((c,i)=>{const a=i/chips.length*360+th-90;c.style.transform=`rotate(${a}deg) translate(${R}px) rotate(${-a}deg) translate(-50%,-50%)`})};
 
 /* serum spotlight */
-const gb=$('#gBottle'),gtags=$$('#gStage .g-tag');$('#gAdd').textContent=`Add to bag · ${CC.money(CC.P.serum.price)}`;CC.trolley($('#gAdd'),()=>({id:'serum',add:()=>CC.add('serum')}));
+const gb=$('#gBottle'),gtags=$$('#gStage .g-tag');
+/* product carousel: arrows, dots and swipe swap the whole card between the three products */
+const GS=[
+ {id:'cleanser',big:'01',kick:'Step 01 · The cleanser',h:'Breakouts calm.<br><em>Clarity</em> stays.',facts:[['100 ml','3.4 fl oz'],['Gel','Gentle texture'],['AM · PM','1–2 pumps']]},
+ {id:'serum',big:'3<small>%</small>',kick:'Step 02 · The serum',h:'Spots fade.<br><em>Confidence</em> stays.',p:'The Anti Pigmentation Serum works on dark spots and uneven tone, so your skin looks like you, only brighter.',facts:[['3%','Tranexamic acid'],['30 ml','1.01 fl oz'],['AM · PM','3–4 drops']]},
+ {id:'spf',big:'50',kick:'Step 03 · The sunscreen',h:'Sun on.<br><em>Skin</em> protected.',facts:[['SPF 50','PA++++'],['50 ml','1.69 fl oz'],['Matte','Finish']]}];
+let gi=1,gBusy=false;const gcard=$('#growCard'),gDots=$('#gDots');
+gDots.innerHTML=GS.map((s,i)=>`<button type="button" aria-label="Show ${P[s.id].name}"></button>`).join('');
+const gFill=()=>{const s=GS[gi],pr=P[s.id];
+ $('#gBig').innerHTML=s.big;$('#gKick').textContent=s.kick;$('#gH').innerHTML=s.h;$('#gP').textContent=s.p||pr.desc;
+ $('#gFacts').innerHTML=s.facts.map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('');
+ gb.src=`img/cut/${s.id}.png`;gb.alt=`cultchick ${pr.name}`;gtags.forEach((t,i)=>t.textContent=pr.ben[i]||'');
+ $('#gView').href=`product.html?p=${s.id}`;$('#gSpin').dataset.spin=s.id;CC.label($('#gAdd'),`Add to bag · ${money(pr.price)}`);
+ $$('#gDots button').forEach((b,i)=>b.setAttribute('aria-current',i===gi))};
+const gGo=i=>{if(gBusy)return;i=(i+GS.length)%GS.length;if(i===gi)return;gBusy=true;gcard.classList.add('swap');
+ setTimeout(()=>{gi=i;gFill();gcard.classList.remove('swap');gBusy=false},reduce?0:320)};
+gFill();
+$('#gPrev').onclick=()=>gGo(gi-1);$('#gNext').onclick=()=>gGo(gi+1);
+gDots.onclick=e=>{const b=e.target.closest('button');if(b)gGo([...gDots.children].indexOf(b))};
+let gx=null;gcard.addEventListener('touchstart',e=>{gx=e.touches[0].clientX},{passive:true});
+gcard.addEventListener('touchend',e=>{if(gx==null)return;const d=e.changedTouches[0].clientX-gx;gx=null;if(Math.abs(d)>50)gGo(gi+(d<0?1:-1))},{passive:true});
+CC.trolley($('#gAdd'),()=>{const id=GS[gi].id;return{id,add:()=>add(id,1,false,true),after:openBag}});
+
+/* the range cards */
+const RANGE=[['ritual','img/lineup-crop.png'],['cleanser','img/cut/cleanser.png'],['serum','img/cut/serum.png'],['spf','img/cut/spf.png']];
+$('#rgrid').innerHTML=RANGE.map(([id,img])=>{const pr=P[id];return `<article class="rcard"><div class="pt"><span>${pr.step}</span>${pr.was?`<i>Save ${money(pr.was-pr.price)}</i>`:''}</div><a class="ph" href="product.html?p=${id}" aria-label="${pr.name}"><img loading="lazy" decoding="async" src="${img}" alt="${pr.name}"></a><div class="nm"><a href="product.html?p=${id}">${id==='ritual'?'The Ritual set':pr.name}</a><span>${money(pr.price)}${pr.was?`<s>${money(pr.was)}</s>`:''}</span></div><div class="sz">${pr.size}</div><button class="btn buy" type="button" data-buy="${id}">Buy now</button></article>`}).join('');
+$$('#rgrid [data-buy]').forEach(b=>{const id=b.dataset.buy;CC.trolley(b,()=>({id,add:()=>add(id,1,false,true),after:openBag}))});
 /* growing card */
 const gc=$('#growCard');const grow=()=>{const q=pass($('#growSec')),p=ease(seg(q,0,.45));gc.style.transform=`scale(${lerp(.86,1,p)})`;gc.style.borderRadius=lerp(56,28,p)+'px';
  if(!reduce)gb.style.transform=`translateY(${lerp(70,-30,ease(seg(q,.05,.8)))}px) rotate(${lerp(-7,4,seg(q,.05,.8))}deg)`;gtags.forEach((t,i)=>t.classList.toggle('on',q>.28+i*.07))};
@@ -597,25 +607,6 @@ const renderQuiz=()=>{const prog=`<div class="prog">${[0,1,2,3].map(i=>`<i class
  quiz.innerHTML=prog+`<div class="qz"><h3>Your <em>routine.</em></h3><div class="picks">${r.map(id=>`<div class="pick"><img loading="lazy" decoding="async" src="${P[id].img}" alt=""><b>${P[id].name}</b><span>${P[id].step} · ${money(P[id].price)}</span></div>`).join('')}</div><div class="times"><div><b>Morning</b>${am}</div><div><b>Night</b>${pm}</div></div><p class="tip">${tips[qa.type]}</p><div class="acts">${r.length===3?`<button class="btn" data-add="ritual">Add the Ritual set · ${money(P.ritual.price)}</button>`:`<button class="btn" id="addAll">Add routine · ${money(tot)}</button>`}<button class="btn line" id="qagain">Start over</button></div></div>`;
  const aa=$('#addAll');if(aa)aa.onclick=()=>CC.fly(aa,r,()=>{r.forEach(id=>add(id,1,false,true));openBag()});$('#qagain').onclick=()=>{qa={};qi=0;renderQuiz()}};
 renderQuiz();
-
-/* buy box */
-let pick='ritual',qty=1;
-$('#opts').innerHTML=['ritual','cleanser','serum','spf'].map((id,i)=>`<label class="opt"><input type="radio" name="pick" value="${id}" ${i?'':'checked'}><span class="t">${P[id].name}${id==='ritual'?'<span class="save">Save ₹248</span>':''}<small>${P[id].size}</small></span><span class="price" data-pr="${id}"></span></label>`).join('');
-const setGal=i=>{const g=P[pick].gal;$('#gMain').src=g[i];$('#gMain').alt=P[pick].name;$$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
-const renderBuy=()=>{const sub=$('#subOn').checked;
- $$('[data-pr]').forEach(e=>{const id=e.dataset.pr,u=unit(id,sub),was=P[id].was||(sub?P[id].price:0);e.innerHTML=money(u)+(was&&was!==u?`<s>${money(was)}</s>`:'')});
- $('#qty').textContent=qty;CC.label($('#addBtn'),`Add to bag · ${money(unit(pick,sub)*qty)}`);
- $('#gBadge').style.display=pick==='ritual'?'':'none';
- $('#thumbs').innerHTML=P[pick].gal.map((g,i)=>`<button type="button" aria-pressed="${!i}" data-i="${i}" aria-label="Image ${i+1}"><img loading="lazy" decoding="async" src="${g}" alt=""></button>`).join('');setGal(0)};
-$('#opts').addEventListener('change',e=>{pick=e.target.value;renderBuy()});$('#subOn').onchange=renderBuy;
-$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)setGal(+b.dataset.i)};
-$$('.brow [data-q]').forEach(b=>b.onclick=()=>{qty=clamp(qty+ +b.dataset.q,1,9);renderBuy()});
-renderBuy();
-
-$('#buyForm').onsubmit=e=>e.preventDefault();
-/* Add to bag: the trolley rolls in, the product drops in, and the bag opens once it has rolled away */
-CC.trolley($('#addBtn'),()=>{const id=pick,n=qty,s=$('#subOn').checked;return{id,add:()=>add(id,n,s,true),after:openBag}});
-CC.depot($('#buyNow'),()=>{const id=pick,n=qty,s=$('#subOn').checked;return()=>{CC.clear();add(id,n,s,true);location.href='checkout.html'}});
 
 /* scroll loop */
 let tk=false;const run=()=>{tk=false;hero();shelf();dropper();formula();grow()};

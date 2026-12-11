@@ -15,7 +15,10 @@ datasource db {
 
 enum Role {
   CUSTOMER
-  ADMIN
+  SUPPORT // read orders and customers, add notes
+  FULFILMENT // pack and ship orders, adjust stock
+  ADMIN // everything except staff and payment settings
+  OWNER
 }
 
 model User {
@@ -25,6 +28,11 @@ model User {
   phone         String?
   role          Role           @default(CUSTOMER)
   emailVerified DateTime?
+  acceptsEmail    Boolean      @default(false) // marketing consent
+  acceptsWhatsapp Boolean      @default(false)
+  tags          Json? // ["vip", "influencer"]
+  note          String?        @db.Text // staff-only note
+  deletedAt     DateTime?
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   addresses     Address[]
@@ -54,6 +62,12 @@ model Address {
 
 // ---------- catalog ----------
 
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
 enum ProductKind {
   SINGLE
   BUNDLE
@@ -69,12 +83,36 @@ model Product {
   kind        ProductKind  @default(SINGLE)
   description String       @db.Text
   images      Json // ["img/serum-box.png", ...]
-  isActive    Boolean      @default(true)
+  details     Json? // { ingredients, howToUse, skinTypes, keyActives }
+  seoTitle    String?
+  seoDescription String?
+  status      ProductStatus @default(DRAFT)
+  deletedAt   DateTime? // archived, never hard-deleted
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   variants    Variant[]
   bundleItems BundleItem[] @relation("BundleParent")
   reviews     Review[]
+  collections ProductCollection[]
+}
+
+model Collection {
+  id          String              @id @default(cuid())
+  slug        String              @unique // cleanse, treat, protect, sets
+  title       String
+  description String?             @db.Text
+  sortOrder   Int                 @default(0)
+  products    ProductCollection[]
+}
+
+model ProductCollection {
+  productId    String
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  collectionId String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  position     Int        @default(0)
+
+  @@id([productId, collectionId])
 }
 
 model Variant {
@@ -85,8 +123,12 @@ model Variant {
   size          String // "30 ml · 1.01 fl oz"
   pricePaise    Int
   comparePaise  Int? // the struck-through "was" price
+  currency      String         @default("INR") @db.Char(3)
+  gstRate       Int            @default(18) // percent
+  hsnCode       String?        @db.VarChar(8)
   isActive      Boolean        @default(true)
-  inventory     Inventory?
+  inventory     Inventory[]
+  adjustments   InventoryAdjustment[]
   cartItems     CartItem[]
   orderItems    OrderItem[]
   inBundles     BundleItem[]   @relation("BundleChild")
@@ -107,13 +149,43 @@ model BundleItem {
   @@unique([bundleId, variantId])
 }
 
+// One warehouse today; the Location table means a second one needs no rework.
+model Location {
+  id          String                @id @default(cuid())
+  name        String
+  address     Json?
+  isDefault   Boolean               @default(false)
+  inventory   Inventory[]
+  adjustments InventoryAdjustment[]
+}
+
 model Inventory {
-  variantId String   @id
-  variant   Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
-  onHand    Int      @default(0)
-  reserved  Int      @default(0) // held by unpaid orders
-  lowAt     Int      @default(10)
-  updatedAt DateTime @updatedAt
+  variantId  String
+  variant    Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  locationId String
+  location   Location @relation(fields: [locationId], references: [id])
+  onHand     Int      @default(0)
+  reserved   Int      @default(0) // held by unpaid orders
+  lowAt      Int      @default(10)
+  updatedAt  DateTime @updatedAt
+
+  @@id([variantId, locationId])
+}
+
+// Every stock change, with who made it and why: the inventory history.
+model InventoryAdjustment {
+  id         String   @id @default(cuid())
+  variantId  String
+  variant    Variant  @relation(fields: [variantId], references: [id])
+  locationId String
+  location   Location @relation(fields: [locationId], references: [id])
+  change     Int // +50 restock, -1 sold, -2 damaged
+  reason     String // RESTOCK / SALE / RETURN / DAMAGE / CORRECTION
+  orderId    String?
+  actorId    String? // staff user, null for automatic
+  createdAt  DateTime @default(now())
+
+  @@index([variantId, createdAt])
 }
 
 // ---------- bag ----------
@@ -170,9 +242,15 @@ model Order {
   subtotalPaise   Int
   discountPaise   Int               @default(0)
   shippingPaise   Int               @default(0)
+  shippingMethod  String            @default("STANDARD") // STANDARD (₹79, free from ₹999) / EXPRESS (₹149)
   taxPaise        Int               @default(0)
   totalPaise      Int
+  currency        String            @default("INR") @db.Char(3)
   shipAddress     Json // address copied at purchase time
+  source          String            @default("WEB") // WEB / DRAFT / SUBSCRIPTION
+  tags            Json?
+  codConfirmedAt  DateTime? // COD orders are confirmed by call / WhatsApp before shipping
+  utm             Json? // { source, medium, campaign }
   expiresAt       DateTime? // unpaid online orders release stock after this
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
@@ -181,6 +259,7 @@ model Order {
   refunds         Refund[]
   shipment        Shipment?
   couponRedeemed  CouponRedemption?
+  events          OrderEvent[]
 
   @@index([userId])
   @@index([status, createdAt])
@@ -195,10 +274,41 @@ model OrderItem {
   name       String // copied at purchase time
   size       String
   unitPaise  Int
+  gstRate    Int // copied at purchase time, for the invoice
+  hsnCode    String?
   qty        Int
   subscribe  Boolean @default(false)
 
   @@index([orderId])
+}
+
+// The order timeline: status changes, payments, refunds, emails sent, staff notes.
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type      String // STATUS / PAYMENT / REFUND / EMAIL / NOTE / SHIPMENT
+  message   String
+  data      Json?
+  actorId   String? // staff user, null for the system or the customer
+  createdAt DateTime @default(now())
+
+  @@index([orderId, createdAt])
+}
+
+// A checkout that got an email address but was never paid: for recovery emails and the funnel.
+model AbandonedCheckout {
+  id          String    @id @default(cuid())
+  email       String
+  cartId      String?
+  items       Json // what was in the bag
+  totalPaise  Int
+  remindedAt  DateTime?
+  recoveredAt DateTime? // set when an order is placed from it
+  createdAt   DateTime  @default(now())
+
+  @@index([email])
+  @@index([createdAt])
 }
 
 enum PaymentStatus {
@@ -262,6 +372,7 @@ enum CouponType {
   PERCENT
   FLAT
   FREE_SHIPPING
+  BUY_X_GET_Y
 }
 
 model Coupon {
@@ -274,8 +385,11 @@ model Coupon {
   perUser     Int                @default(1)
   startsAt    DateTime?
   endsAt      DateTime?
+  automatic   Boolean            @default(false) // applies without a code
+  rules       Json? // buy X get Y details, eligible products
   isActive    Boolean            @default(true)
   source      String? // "fill-the-sheet" for the discount game
+  deletedAt   DateTime?
   redemptions CouponRedemption[]
 }
 
@@ -352,6 +466,40 @@ model ContactMessage {
   message   String   @db.Text
   handled   Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+// Editable FAQ, policies, announcement bar, home-page blocks, and later blog posts.
+model ContentBlock {
+  id        String   @id @default(cuid())
+  key       String   @unique // "faq", "policy-refund", "announcement", "post-why-tranexamic-acid"
+  type      String // FAQ / POLICY / BANNER / BLOCK / POST
+  title     String?
+  body      Json
+  published Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+// Store settings edited in the admin instead of hard-coded:
+// freeShippingFromPaise, standardShippingPaise, expressShippingPaise, codEnabled, codLimitPaise,
+// subscribeDiscountPercent, orderExpiryMinutes, gstNumber, storeAddress, emailFrom ... (full list in docs/03-database.md)
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Background work: emails, abandoned-cart reminders, releasing unpaid stock, Shiprocket sync.
+model Job {
+  id        String    @id @default(cuid())
+  type      String
+  payload   Json
+  runAt     DateTime  @default(now())
+  attempts  Int       @default(0)
+  lastError String?   @db.Text
+  doneAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([doneAt, runAt])
 }
 
 model AuditLog {

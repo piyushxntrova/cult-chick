@@ -44,7 +44,7 @@ const clear=()=>{bag={};save()};
 const bagIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 const userIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
 const lockIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const LINKS=[['shop.html','Shop','shop'],['about.html','About','about'],['who-we-are.html','Who we are','who'],['contact.html','Contact','contact']];
+const LINKS=[['shop.html','Shop','shop'],['about.html','About','about'],['contact.html','Contact','contact']];
 const BADGES='<ul class="badges"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Dermatologically tested</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Cruelty-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M5 5l14 14"/></svg>Paraben-free</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Made in India</li></ul>';
 
 const minimal=document.body.classList.contains('minimal');
@@ -60,7 +60,7 @@ if(minimal){
  <button class="bagb" id="openBag" aria-label="Open bag">${bagIcon}<b id="count">0</b></button>
  <button class="menub" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><i></i><i></i></button>
 </nav>
-<div class="mmenu" id="mmenu" aria-hidden="true"><a href="shop.html">Shop all</a><a href="product.html?p=ritual">The Ritual set</a><a href="about.html">Our story</a><a href="who-we-are.html">Who we are</a><a href="contact.html">Contact</a><a href="account.html">Account</a><a class="btn" href="product.html?p=ritual">Shop the ritual · ${money(P.ritual.price)}</a></div>`);
+<div class="mmenu" id="mmenu" aria-hidden="true"><a href="shop.html">Shop all</a><a href="product.html?p=ritual">The Ritual set</a><a href="about.html">Our story</a><a href="contact.html">Contact</a><a href="account.html">Account</a><a class="btn" href="product.html?p=ritual">Shop the ritual · ${money(P.ritual.price)}</a></div>`);
  if(!document.body.classList.contains('nofoot')){
  const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
  const SERV=[[ic('<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),'Free shipping','On orders over '+money(FREE)],
@@ -72,37 +72,19 @@ if(minimal){
   ['YouTube','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>'],
   ['LinkedIn','<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.4 16 13v3"/>']];
  const col=(h,links)=>`<nav class="fcol" aria-label="${h}"><h3>${h}</h3>${links.map(([u,t,tag])=>`<a href="${u}">${t}${tag?`<i>${tag}</i>`:''}</a>`).join('')}</nav>`;
- document.body.insertAdjacentHTML('beforeend',`<footer>
- <div class="wrap">
-  <div class="news">
-   <div><div class="fkick">The cultchick letter</div><h2>Join the <em>cult.</em></h2><p>Ritual tips, new launches first, and nothing you didn't ask for.</p></div>
-   <div><form id="newsForm"><input type="email" placeholder="Your email address" aria-label="Email" autocomplete="email" required><button class="btn light" type="submit">Subscribe</button></form>
-    <ul class="nperks"><li>Skin tips every month</li><li>Early access to launches</li><li>Unsubscribe anytime</li></ul><div class="msg" id="newsMsg" role="status"></div></div>
+ /* footer: checkered edge, one oversized line, a slim row of links */
+ const FL=[['shop.html','Shop all'],['product.html?p=ritual','The Ritual set'],['product.html?p=cleanser','Cleanser'],['product.html?p=serum','Serum'],['product.html?p=spf','Sunscreen'],['index.html#finder','Routine finder'],['index.html#faq','FAQ'],['contact.html','Contact']];
+ document.body.insertAdjacentHTML('beforeend',`<footer class="ft">
+ <div class="ft-check" aria-hidden="true"></div>
+ <div class="ft-in">
+  <div class="ft-top">
+   <nav class="ft-links" aria-label="Footer">${FL.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}</nav>
+   <svg class="ft-star" viewBox="0 0 100 100" aria-hidden="true"><g>${[0,60,120].map(r=>`<rect x="43" y="4" width="14" height="92" rx="7" transform="rotate(${r} 50 50)"/>`).join('')}</g></svg>
   </div>
-  <ul class="fserv">${SERV.map(([i,b,s])=>`<li>${i}<span><b>${b}</b>${s}</span></li>`).join('')}</ul>
-  <div class="fgrid">
-   <div class="fbrand">
-    <a href="index.html" class="fmono" aria-label="cultchick home"><img src="img/mono.png" alt=""></a>
-    <p class="ftag">Skincare, science and confidence in <em>three</em> essentials.</p>
-    <p class="fsteps3"><span>01 Cleanse</span><span>02 Treat</span><span>03 Protect</span></p>
-    <!-- Social links: replace # with the brand's real profile URLs -->
-    <div class="fsoc">${SOC.map(([n,p])=>`<a href="#" aria-label="${n}">${ic(p)}</a>`).join('')}</div>
-   </div>
-   ${col('Shop',[['product.html?p=cleanser','Acne Control Cleanser'],['product.html?p=serum','Anti Pigmentation Serum'],['product.html?p=spf','Sunscreen SPF 50'],['product.html?p=ritual','The Ritual set','Save '+money(P.ritual.was-P.ritual.price)],['shop.html','Shop all']])}
-   ${col('Discover',[['index.html#finder','Routine finder'],['about.html','Our story'],['who-we-are.html','Who we are'],['index.html#faq','FAQ']])}
-   ${col('Help',[['contact.html','Contact us'],['account.html','My account'],['cart.html','My bag'],['policies.html#shipping','Shipping'],['policies.html#returns','Returns']])}
-  </div>
- </div>
- <div class="fwordwrap">
-  <div class="wrap fwmeta" aria-hidden="true"><span>Skincare · Science · Confidence</span><span class="fwhint"><b class="hm">Move over the dots</b><b class="ht">Tap the dots</b></span></div>
-  <div class="fword" id="fword" role="img" aria-label="cultchick"></div>
- </div>
- <div class="wrap">
-  <div class="base">
-   <span class="legal"><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#returns">Returns</a></span>
-   <span class="pays" aria-label="Payment methods"><span>UPI</span><span>VISA</span><span>MASTERCARD</span><span>RUPAY</span><span>COD</span></span>
-   <span class="copy">© 2026 cultchick. All rights reserved.</span>
-   <button class="totop" type="button" aria-label="Back to top">${ic('<path d="M12 19V5M6 11l6-6 6 6"/>')}</button>
+  <a class="ft-big" href="shop.html" aria-label="Shop cultchick"><span class="ft-s">Let's</span> <span class="ft-r">glow</span></a>
+  <div class="ft-base">
+   <span class="ft-l"><span>©2026 cultchick</span><a href="contact.html">Contact us</a></span>
+   <span class="ft-l"><!-- Social links: replace # with the brand's real profile URLs --><a href="#">Instagram</a><a href="about.html">About</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#returns">Returns</a><a href="policies.html#privacy">Privacy</a><button class="totop" type="button" aria-label="Back to top">${ic('<path d="M12 19V5M6 11l6-6 6 6"/>')}</button></span>
   </div>
  </div>
 </footer>`);
@@ -202,7 +184,41 @@ const card=id=>{const p=P[id];return`<article class="pcard rv" data-cat="${p.cat
  <div class="meta"><div class="stp">${p.step}</div><h3><a href="product.html?p=${id}">${p.name}</a></h3><div class="sz">${p.size}</div>
  <div class="row"><span class="pr">${money(p.price)}${p.was?`<s>${money(p.was)}</s>`:''}</span><button class="btn" data-add="${id}">Add</button></div></div></article>`};
 
-window.CC={P,ORDER,money,unit,SUB,FREE,SHIP,BADGES,add,openBag,openQV,closeAll,toast,watch,entries,count,subtotal,totals,setQty,clear,getCoupon,setCoupon,freebar,card,setMenu,reduce,$,$$};
+/* ---------- offers: ONE list drives the top offer bar and the strip under each product's price ----------
+   Edit offers here only. A code must exist in COUPONS above; free shipping follows FREE. */
+const OFFERS=[
+ {text:'Extra <b>10% off</b> with code',code:'WELCOME10'},
+ {text:`<b>Free shipping</b> on orders over ${money(FREE)}`,link:'shop.html',cta:'Shop now'},
+ {text:`Save <b>${money(P.ritual.was-P.ritual.price)}</b> on the Ritual set`,link:'product.html?p=ritual',cta:'Get the set'}
+].filter(o=>!o.code||COUPONS[o.code]);
+const tagIc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>';
+const truckIc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>';
+const applyCode=(code,btn)=>{setCoupon(code);toast(`${code} applied: ${Math.round(COUPONS[code]*100)}% off your bag`);if(btn)btn.textContent='Applied ✓';document.dispatchEvent(new CustomEvent('cc:bag'))};
+
+/* top offer bar: one offer at a time, rotating; scrolls away with the page and the nav moves up with it */
+let obClosed=false;try{obClosed=!!sessionStorage.getItem('cc-ob-x')}catch(e){}
+if(!minimal&&OFFERS.length&&!obClosed){
+ document.body.insertAdjacentHTML('afterbegin',`<div class="obar" id="obar" role="region" aria-label="Offers"><div class="ob-msgs" aria-live="polite">${OFFERS.map((o,i)=>`<p class="ob-m${i?'':' on'}"${i?' aria-hidden="true"':''}><span>${o.text}${o.code?` <code>${o.code}</code>`:''}</span>${o.code?`<button type="button" data-code="${o.code}">${getCoupon()===o.code?'Applied ✓':'Apply'}</button>`:o.link?`<a href="${o.link}">${o.cta||'Shop'} →</a>`:''}</p>`).join('')}</div><button class="ob-x" type="button" aria-label="Close offers">×</button></div>`);
+ const ob=$('#obar'),msgs=[...ob.querySelectorAll('.ob-m')],root=document.documentElement;let oi=0,pause=false;
+ const H=()=>ob.offsetHeight,setOff=()=>root.style.setProperty('--ob',Math.max(0,H()-scrollY)+'px');
+ root.classList.add('has-ob');setOff();addEventListener('scroll',setOff,{passive:true});addEventListener('resize',setOff);
+ const show=i=>{msgs[oi].classList.remove('on');msgs[oi].setAttribute('aria-hidden','true');oi=i;msgs[oi].classList.add('on');msgs[oi].removeAttribute('aria-hidden')};
+ const tm=msgs.length>1&&!reduce?setInterval(()=>{if(!pause)show((oi+1)%msgs.length)},4500):0;
+ ob.addEventListener('mouseenter',()=>pause=true);ob.addEventListener('mouseleave',()=>pause=false);ob.addEventListener('focusin',()=>pause=true);ob.addEventListener('focusout',()=>pause=false);
+ ob.addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(b)applyCode(b.dataset.code,b)});
+ ob.querySelector('.ob-x').onclick=()=>{clearInterval(tm);ob.remove();root.classList.remove('has-ob');root.style.removeProperty('--ob');removeEventListener('scroll',setOff);try{sessionStorage.setItem('cc-ob-x','1')}catch(e){}};
+}
+
+/* offer strip under a product's price: the code's price, and how close this order is to free shipping */
+function offerStrip(el,amount){if(!el)return;const o=OFFERS.find(x=>x.code),cur=getCoupon();let h='';
+ if(cur)h+=`<li>${tagIc}<span><b>${cur}</b> applied · ${Math.round(COUPONS[cur]*100)}% off at checkout</span></li>`;
+ else if(o)h+=`<li>${tagIc}<span>Get it for <b>${money(amount*(1-COUPONS[o.code]))}</b> with code <code>${o.code}</code></span><button type="button" data-code="${o.code}">Apply</button></li>`;
+ const tot=amount+subtotal();
+ h+=`<li>${truckIc}<span>${tot>=FREE?'<b>Free shipping</b> on this order':`Add <b>${money(FREE-tot)}</b> more for <b>free shipping</b>`}</span></li>`;
+ el.innerHTML=`<ul class="ostrip">${h}</ul>`;
+ const b=el.querySelector('[data-code]');if(b)b.onclick=()=>applyCode(b.dataset.code,b)}
+
+window.CC={P,ORDER,money,unit,SUB,FREE,SHIP,BADGES,add,openBag,openQV,closeAll,toast,watch,entries,count,subtotal,totals,setQty,clear,getCoupon,setCoupon,freebar,card,setMenu,OFFERS,offerStrip,applyCode,reduce,$,$$};
 /* the Fill the sheet discount game sits under the footer */
 if(document.querySelector('footer')){const ps=document.createElement('script');ps.src='js/punch.js';document.body.appendChild(ps)}
 })();

@@ -5,7 +5,7 @@
    Each placed shape brings the photo to life: colour spreads from that spot, sparkles burst, and the Glow meter climbs
    from Dull to Radiant. Finishing lights up the whole photo.
    The code is applied to the bag automatically. Codes live in COUPONS in js/site.js.
-   Loaded by js/site.js on every page that has the footer.
+   Loaded by js/site.js on every page that has the footer. It opens as a popup from the gift tab fixed to the right edge.
    Photo: Fleur Kaan on Unsplash (unsplash.com/photos/w4Dj3MshHQ0), free under the Unsplash License. */
 (()=>{
 const foot=document.querySelector('footer');if(!foot||!window.CC)return;
@@ -28,7 +28,8 @@ const NAMES=Object.keys(SHAPES);
 const svg=(k,cls='')=>`<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${SHAPES[k]}</svg>`;
 
 /* ---------- markup ---------- */
-foot.insertAdjacentHTML('beforebegin',`<section class="punch-wrap" aria-label="Fill the sheet: a game to unlock a discount"><div class="punch" id="punch">
+document.body.insertAdjacentHTML('beforeend',`<button class="pu-gift" id="puGift" type="button" aria-label="Play a game to win up to 30% off" aria-haspopup="dialog" aria-controls="puModal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zm0 0c1.5-3 5-4 5.5-2S15 8 12 8z"/></svg><span>Win up to 30% off</span></button>
+<section class="punch-wrap" id="puModal" role="dialog" aria-modal="true" aria-label="Fill the sheet: a game to unlock a discount" aria-hidden="true"><div class="pu-dialog"><button class="pu-x" id="puX" type="button" aria-label="Close game">×</button><div class="punch" id="punch">
  <img class="pu-photo pu-dull" src="img/punch.webp" alt="" loading="lazy" decoding="async">
  <img class="pu-photo pu-color" id="puColor" src="img/punch.webp" alt="" loading="lazy" decoding="async">
  <div class="pu-sweep" aria-hidden="true"></div><div class="pu-fx" id="puFx" aria-hidden="true"></div>
@@ -42,7 +43,7 @@ foot.insertAdjacentHTML('beforebegin',`<section class="punch-wrap" aria-label="F
  <div class="pu-pieces" id="puPieces"></div>
  <button class="pu-new" id="puNew" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>New sheet</button>
  <div class="pu-win" id="puWin" role="dialog" aria-modal="false" aria-label="Discount unlocked"></div>
-</div></section>`);
+</div></div></section>`);
 const sec=document.getElementById('punch'),$p=s=>sec.querySelector(s);
 const sheet=$p('#puSheet'),holesG=$p('#puHoles'),rimsG=$p('#puRims'),box=$p('#puPieces'),win=$p('#puWin');
 const nEl=$p('#puN'),tEl=$p('#puT'),bEl=$p('#puB'),gEl=$p('#puG'),colorEl=$p('#puColor'),fx=$p('#puFx'),bars=[...$p('#puBar').children];
@@ -158,8 +159,13 @@ $p('#puNew').onclick=()=>{win.classList.remove('on');build()};
 win.addEventListener('click',e=>{if(e.target===win)win.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')win.classList.remove('on')});
 
-/* build when the band comes near, and keep it in shape on resize */
-let ready=false;
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){ready=true;layout(false);o.disconnect()}},{rootMargin:'400px'}).observe(sec);
-let rz=0;addEventListener('resize',()=>{if(!ready)return;clearTimeout(rz);rz=setTimeout(()=>{if(sec.clientWidth!==W||Math.abs(sec.clientHeight-H)>60)layout(true)},150)});
+/* the game lives in a popup, opened from the gift tab on the right edge; it is built the first time it opens */
+let ready=false;const modal=document.getElementById('puModal'),gift=document.getElementById('puGift');
+const openGame=()=>{modal.classList.add('on');modal.setAttribute('aria-hidden','false');gift.classList.add('hide');document.documentElement.style.overflow='hidden';
+ requestAnimationFrame(()=>{if(!ready){ready=true;layout(false)}else if(sec.clientWidth!==W||Math.abs(sec.clientHeight-H)>60)layout(true);document.getElementById('puX').focus()})};
+const closeGame=()=>{if(!modal.classList.contains('on'))return;modal.classList.remove('on');modal.setAttribute('aria-hidden','true');gift.classList.remove('hide');document.documentElement.style.overflow='';gift.focus()};
+gift.onclick=openGame;document.getElementById('puX').onclick=closeGame;
+modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!win.classList.contains('on'))closeGame()});
+let rz=0;addEventListener('resize',()=>{if(!ready||!modal.classList.contains('on'))return;clearTimeout(rz);rz=setTimeout(()=>{if(sec.clientWidth!==W||Math.abs(sec.clientHeight-H)>60)layout(true)},150)});
 })();

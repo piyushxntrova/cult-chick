@@ -10,7 +10,7 @@ The first database schema draft is in [`schema.draft.prisma`](schema.draft.prism
 ## 1. The big picture
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Browser
     UI[Pages: home, shop, product, bag, checkout, account]
     RZP[Razorpay checkout popup]
@@ -19,7 +19,7 @@ flowchart LR
     RH[Route handlers / Server actions<br/>validate with zod, check login]
     SV[Services per module<br/>catalog · cart · checkout · orders · payments<br/>customers · subscriptions · promotions · shipping · notifications]
     PR[Prisma client]
-    WH[/api/razorpay/webhook/]
+    WH["/api/razorpay/webhook"]
   end
   DB[(MySQL)]
   RZ[Razorpay API]
@@ -60,8 +60,8 @@ app/
     newsletter/route.ts, contact/route.ts
 src/
   modules/
-    catalog/ cart/ checkout/ orders/ payments/ customers/
-    subscriptions/ promotions/ shipping/ notifications/ content/ admin/
+    catalog/ cart/ checkout/ orders/ payments/ customers/ subscriptions/
+    promotions/ shipping/ notifications/ marketing/ analytics/ content/ admin/
       service.ts   schema.ts (zod)   types.ts
   lib/
     db.ts  auth.ts  razorpay.ts  email.ts  money.ts
@@ -89,6 +89,7 @@ prisma/
 
 ```mermaid
 erDiagram
+  direction LR
   User ||--o{ Address : has
   User ||--o{ Order : places
   User ||--o| Cart : owns
@@ -166,38 +167,89 @@ Only `orders/service.ts` changes `Order.status`, through a single `transition(or
 
 ---
 
-## 7. Feature checklist
+## 7. Feature map (modelled on the Shopify admin)
 
-### Phase 1: MVP, can take real orders
-- [ ] Next.js + TypeScript + Prisma + MySQL project, `.env`, `prisma/seed.ts` with the 4 products
-- [ ] Current site served from `public/` inside Next.js, then pages converted one by one
-- [ ] Catalog from the database (shop page, product page, prices, stock)
-- [ ] Server-side cart: guest cookie, logged-in cart, merge at login, bag drawer reads it
-- [ ] Checkout: address form, server-side price calculation, free shipping over ₹999
-- [ ] Razorpay: create order, popup, signature check, webhook, `WebhookEvent` de-duplication
-- [ ] Cash on delivery with a value limit
-- [ ] Order confirmation page and email
-- [ ] Login / sign-up (email OTP + Google) and account page (orders, addresses)
-- [ ] Newsletter and contact form saved to the database, with an email to the owner
-- [ ] Simple admin: orders list, status changes, products, stock
+Each Shopify admin section mapped to cultchick. **MVP** = needed to take real orders · **Launch** = before going public · **Later** = growth · **Skip** = not needed for a 3-product D2C brand in India.
+Each row names the module folder (`src/modules/…`) and the tables it uses in `schema.draft.prisma`.
 
-### Phase 2: ready to launch
-- [ ] Coupons with limits and expiry, including the "Fill the sheet" game code
-- [ ] Subscribe & save 15% with Razorpay Subscriptions, plus pause and cancel in the account
-- [ ] Shiprocket: create shipment, AWB, tracking page, status webhooks
-- [ ] Cancellations and refunds through the Razorpay API
-- [ ] GST invoice PDF and tax fields
-- [ ] Low-stock alerts and "notify me when back in stock"
-- [ ] SEO: page metadata, sitemap, product structured data
-- [ ] Security: rate limits on login and forms, CAPTCHA on contact, admin roles, audit log
-- [ ] Monitoring: Sentry error tracking, logs, daily database backups
+### Admin panel (`app/admin/…`)
 
-### Phase 3: growth
-- [ ] Verified-buyer reviews (replace the sample testimonials)
-- [ ] Abandoned-cart emails, WhatsApp order updates
-- [ ] Routine finder results saved to the account
-- [ ] Sales dashboard; GA4 and Meta pixel purchase events
-- [ ] Referrals and loyalty points
+| Section | Feature | When | Module · tables |
+|---|---|---|---|
+| **Home** | Today's sales, orders to fulfil, low-stock warnings | MVP | `analytics` · Order, Inventory |
+| | Setup checklist, tips | Later | `admin` · Setting |
+| **Orders** | List with filters (status, payment, date) | MVP | `orders` · Order |
+| | Order detail with timeline and internal notes | MVP | `orders` · OrderEvent |
+| | Mark packed / shipped / delivered, cancel | MVP | `orders` · Order, OrderEvent |
+| | Print packing slip | MVP | `orders` · Order, OrderItem |
+| | Full / partial refunds through Razorpay | Launch | `payments` · Refund, OrderEvent |
+| | Returns and RTO | Launch | `orders` · Order (RTO), Shipment |
+| | GST invoice PDF | Launch | `orders` · Order, OrderItem (gstRate, hsnCode), Setting |
+| | COD confirmation before shipping | Launch | `orders` · Order (codConfirmedAt) |
+| | Order tags, CSV export | Launch | `orders` · Order (tags) |
+| | Abandoned checkouts + recovery email | Launch | `checkout`, `notifications` · AbandonedCheckout |
+| | Draft orders / payment links, order edits | Later | `orders` · Order (source = DRAFT) |
+| **Products** | Products, variants (size), price, compare-at price, images, SEO, draft/active | MVP | `catalog` · Product, Variant |
+| | Stock per variant | MVP | `catalog` · Inventory, Location |
+| | Bundles (Ritual set follows its 3 products' stock) | MVP | `catalog` · BundleItem |
+| | Collections (Cleanse / Treat / Protect / Sets) | Launch | `catalog` · Collection, ProductCollection |
+| | Inventory history (who changed stock, why) | Launch | `catalog` · InventoryAdjustment |
+| | Structured details: ingredients, how to use, skin type | Launch | `catalog` · Product (details JSON) |
+| | Gift cards, supplier purchase orders, batch / expiry, more warehouses | Later | new tables then · Location already exists |
+| | Transfers between locations | Skip | – |
+| **Customers** | List, profile with orders, addresses, total spent | MVP | `customers` · User, Address, Order |
+| | Marketing consent (email / WhatsApp), tags, notes, CSV export | Launch | `customers` · User (acceptsEmail, acceptsWhatsapp, tags, note) |
+| | Segments (e.g. bought serum 60+ days ago, not subscribed) | Later | `customers` · queries over Order |
+| | B2B pricing | Skip | – |
+| **Content** | Editable FAQ, policies, announcement bar, home blocks | Launch | `content` · ContentBlock |
+| | Blog / skincare journal, files, menus | Later | `content` · ContentBlock (type = POST) |
+| **Discounts** | Codes and automatic discounts: %, flat ₹, free shipping, buy X get Y; minimum, limits, per-customer, dates; "Fill the sheet" codes | Launch | `promotions` · Coupon, CouponRedemption |
+| | First-order, segment-only, stacking rules | Later | `promotions` · Coupon |
+| **Marketing** | Newsletter list, abandoned-cart email | Launch | `notifications` · NewsletterSubscriber, AbandonedCheckout |
+| | Welcome series, reorder reminder (45–60 days), win-back, WhatsApp, UTM, referrals | Later | `marketing` · Job, Order (utm) |
+| **Analytics** | Sales by day, orders, average order value | MVP | `analytics` · Order |
+| | Top products, funnel (visit → bag → checkout → paid), COD vs prepaid, RTO rate | Launch | `analytics` · Order, OrderItem, AbandonedCheckout |
+| | Live view, repeat-purchase cohorts, subscription revenue, GA4 / Meta pixel | Later | `analytics` · Subscription |
+| **Sales channels** | Own storefront | MVP | – |
+| | Google Merchant feed, Meta / Instagram catalogue, Amazon / Nykaa | Later | `catalog` · Product |
+| | POS (in-store) | Skip | – |
+| **Settings** | Payments (Razorpay keys in `.env`, COD on/off and limit), guest checkout, free-shipping threshold and flat rate, store details and GST number, email templates | MVP | `admin` · Setting |
+| | Staff accounts and roles (Owner, Admin, Fulfilment, Support), audit log | Launch | `admin` · User (role), AuditLog |
+| | GST rate and HSN per product | Launch | `catalog` · Variant (gstRate, hsnCode) |
+| | Pincode serviceability and COD pincodes (Shiprocket) | Launch | `shipping` · Setting, Shiprocket API |
+| | Policies, domain | Launch | `content` · ContentBlock |
+| | Subscription settings, Hindi | Later | `subscriptions` · Setting |
+| | Markets / multi-currency | Skip (money keeps a `currency` field, so it can come later) | – |
+| **Apps → built in** | Subscribe & save 15% (Razorpay Subscriptions) | Launch | `subscriptions` · Subscription |
+| | Reviews (verified buyers, admin approval) | Launch | `content` · Review |
+| | Shiprocket shipping | Launch | `shipping` · Shipment, WebhookEvent |
+| | Email (Resend) | MVP | `notifications` · Job |
+| | WhatsApp (Interakt / Gupshup) | Later | `notifications` · Job |
+
+### Storefront (customer side)
+
+| Feature | When | Module · tables |
+|---|---|---|
+| Catalogue, bag synced to the server, checkout (prepaid / COD), confirmation | MVP | `catalog`, `cart`, `checkout`, `payments` · Cart, Order, Payment |
+| Account: email OTP / Google login, orders, addresses | MVP | `customers` · User, Address |
+| Contact and newsletter saved | MVP | `content`, `notifications` · ContactMessage, NewsletterSubscriber |
+| Order tracking, apply coupon, reviews, invoice download | Launch | `shipping`, `promotions`, `content`, `orders` |
+| Subscription management (pause, skip, cancel), cancel before shipping | Launch | `subscriptions`, `orders` |
+| Wishlist, one-tap reorder, saved routine finder, referral link, loyalty points | Later | new tables then |
+
+### Design choices that keep it working long term
+- **One module per section.** Admin pages and the storefront call the same services, so a rule (for example a COD limit) lives in one place.
+- **Roles from day one.** Every admin action goes through a permission check and is written to `AuditLog`.
+- **Order timeline.** Every status change, payment, refund, email and note becomes an `OrderEvent`, which drives the admin timeline, notifications and analytics.
+- **Settings in the database (`Setting`), not in code.** The free-shipping threshold, COD limit, GST number and email sender are all editable in the admin.
+- **Background jobs (`Job` table + a cron route).** These handle emails, abandoned-cart reminders, releasing unpaid stock and Shiprocket sync. A slow email never blocks checkout.
+- **Soft delete and draft status.** Products and coupons are archived, never deleted, so old orders always point at real records.
+- **Prices, stock and money on the server.** Money is stored in paise with a `currency` field, and prices and addresses are copied onto each order.
+
+### Build order
+1. **MVP:** Settings → Catalog → Cart → Checkout + Razorpay + COD → Orders admin → Customers / accounts → Emails → Dashboard
+2. **Launch:** Roles + audit log → Discounts → Shiprocket + tracking → Refunds / RTO → GST invoices → Subscriptions → Reviews → Content → Abandoned checkouts → Analytics
+3. **Later:** whatever the sales data says matters most
 
 ---
 
@@ -220,5 +272,5 @@ Only `orders/service.ts` changes `Order.status`, through a single `transition(or
 
 1. Review this document and `schema.draft.prisma` together, and change what doesn't fit.
 2. Create the Next.js project and put the current site in `public/`.
-3. Prisma schema → first migration → seed products.
-4. Catalog → cart → checkout → Razorpay → COD → emails → accounts → admin, each as one small step with a test.
+3. Prisma schema → first migration → seed products and default settings.
+4. Follow the build order in section 7, one module at a time, each with a test.
