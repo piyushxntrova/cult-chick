@@ -13,7 +13,7 @@
 /* =========================================================
    OUR STORY: a scroll-told story in six chapters.
    Each chapter is a tall section whose stage sticks to the screen while the scroll plays it.
-   00 opening · 01 the shelf · 02 the question · 03 the name · 04 the three · 05 the promise · 06 the invitation
+   00 opening · 01 the name · 02 the question · 03 the shelf · 04 the three · 05 the promise · 06 the invitation
    Brand story: the founder's own words can replace the narration in chapters 00–02 before launch.
    ========================================================= */
 .story{position:relative;z-index:1}
@@ -167,9 +167,9 @@
 <body data-page="about">
 <div class="topbar" id="topbar" aria-hidden="true"></div>
 <nav class="rail" id="rail" aria-label="Story chapters">
-  <a href="#c1" data-c="c1"><i></i><span>01 The shelf</span></a>
+  <a href="#c3" data-c="c3"><i></i><span>01 The name</span></a>
   <a href="#c2" data-c="c2"><i></i><span>02 The question</span></a>
-  <a href="#c3" data-c="c3"><i></i><span>03 The name</span></a>
+  <a href="#c1" data-c="c1"><i></i><span>03 The shelf</span></a>
   <a href="#c4" data-c="c4"><i></i><span>04 The three</span></a>
   <a href="#c5" data-c="c5"><i></i><span>05 The promise</span></a>
   <a href="#c6" data-c="c6"><i></i><span>06 You</span></a>
@@ -187,13 +187,15 @@
     </div>
   </section>
 
-  <!-- 01 · the shelf -->
-  <section class="ch lt" id="c1" data-tone="lt" aria-label="Chapter one: the shelf">
+  <!-- 01 · the name -->
+  <section class="ch lt" id="c3" data-tone="lt" aria-label="Chapter one: the name">
     <div class="stage">
-      <div class="chno">01 · The shelf</div>
-      <div class="shelftitle">You know this shelf.<b>Ten bottles, one face.</b></div>
-      <div class="shelfrow" id="shelfrow"></div>
-      <div class="shelfcap" id="shelfcap"><span>Ten steps.</span> <span>Half of them skipped.</span> <span><em>None of them sure.</em></span></div>
+      <div class="chno">01 · The name</div>
+      <div class="dict">
+        <div class="entry" id="e1"><div class="word">cult</div><div class="def"><i>(n.) from the Latin <b>cultus</b></i><p>to care for, to tend, to <b>cultivate</b>. The same root as <i>culture</i>.</p></div></div>
+        <div class="entry" id="e2"><div class="word"><em>chick</em></div><div class="def"><i>(n.) informal</i><p>the one who knows what works, and refuses ten steps when <b>three</b> will do.</p></div></div>
+        <div class="merge" id="e3"><div class="word">cultchick</div><p>The art of cultivating skin, the simple way.</p></div>
+      </div>
     </div>
   </section>
 
@@ -209,15 +211,13 @@
     </div>
   </section>
 
-  <!-- 03 · the name -->
-  <section class="ch lt" id="c3" data-tone="lt" aria-label="Chapter three: the name">
+  <!-- 03 · the shelf -->
+  <section class="ch lt" id="c1" data-tone="lt" aria-label="Chapter three: the shelf">
     <div class="stage">
-      <div class="chno">03 · The name</div>
-      <div class="dict">
-        <div class="entry" id="e1"><div class="word">cult</div><div class="def"><i>(n.) from the Latin <b>cultus</b></i><p>to care for, to tend, to <b>cultivate</b>. The same root as <i>culture</i>.</p></div></div>
-        <div class="entry" id="e2"><div class="word"><em>chick</em></div><div class="def"><i>(n.) informal</i><p>the one who knows what works, and refuses ten steps when <b>three</b> will do.</p></div></div>
-        <div class="merge" id="e3"><div class="word">cultchick</div><p>The art of cultivating skin, the simple way.</p></div>
-      </div>
+      <div class="chno">03 · The shelf</div>
+      <div class="shelftitle">You know this shelf.<b>Ten bottles, one face.</b></div>
+      <div class="shelfrow" id="shelfrow"></div>
+      <div class="shelfcap" id="shelfcap"><span>Ten steps.</span> <span>Half of them skipped.</span> <span><em>None of them sure.</em></span></div>
     </div>
   </section>
 
