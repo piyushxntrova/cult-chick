@@ -178,8 +178,23 @@ if(cur){if(matchMedia('(pointer:fine)').matches&&!reduce){let x=-100,y=-100,cx=x
  const tick=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(tick)};tick()}else cur.remove()}
 
 /* ---------- shared card markup ---------- */
+/* ---------- card gallery: each product card flips through its own 3-4 photos with left / right arrows ----------
+   cgal(id, srcs, linkClass, extra) returns the markup; one listener below drives every gallery on the page. */
+const chevIc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const cgal=(id,srcs,cls='ph',extra='')=>{const list=[...new Set(srcs.filter(Boolean))],n=list.length;
+ return`<div class="cgal" data-n="${n}" data-i="0"><a class="${cls}" href="product.html?p=${id}" tabindex="-1" aria-hidden="true">${extra}${list.map((s,i)=>`<img class="cg-img${i?'':' on'}" loading="lazy" decoding="async" src="${s}" alt="">`).join('')}</a>${n>1?`<button type="button" class="garr prev" data-cg="-1" aria-label="Previous image of ${P[id].name}" disabled>${chevIc}</button><button type="button" class="garr next" data-cg="1" aria-label="Next image of ${P[id].name}">${chevIc}</button><div class="cg-dots" aria-hidden="true">${list.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}</div>`};
+const cgGo=(g,i)=>{const n=+g.dataset.n;i=Math.max(0,Math.min(n-1,i));g.dataset.i=i;
+ g.querySelectorAll('.cg-img').forEach((m,j)=>m.classList.toggle('on',j===i));g.querySelectorAll('.cg-dots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+ const pv=g.querySelector('.garr.prev'),nx=g.querySelector('.garr.next');if(pv){pv.disabled=i===0;nx.disabled=i===n-1}};
+document.addEventListener('click',e=>{const b=e.target.closest('.cgal .garr');if(!b)return;e.preventDefault();e.stopPropagation();const g=b.closest('.cgal');cgGo(g,+g.dataset.i+ +b.dataset.cg)});
+/* swipe a card's photo on touch screens; a sideways swipe does not open the product */
+let cgX=null,cgY=null;document.addEventListener('touchstart',e=>{if(e.target.closest('.cgal')){cgX=e.touches[0].clientX;cgY=e.touches[0].clientY}},{passive:true});
+/* skip it inside a row that itself scrolls sideways (the home page range on phones), so the two swipes don't fight */
+const cgInRow=g=>{for(let el=g.parentElement;el;el=el.parentElement){if(el.scrollWidth>el.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true}return false};
+document.addEventListener('touchend',e=>{const g=e.target.closest('.cgal');if(!g||cgX==null||cgInRow(g)){cgX=null;return}const dx=e.changedTouches[0].clientX-cgX,dy=e.changedTouches[0].clientY-cgY;cgX=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){cgGo(g,+g.dataset.i+(dx<0?1:-1));if(e.cancelable)e.preventDefault()}});
+
 const card=id=>{const p=P[id];return`<article class="pcard rv" data-cat="${p.cat}" data-price="${p.price}">
- <a class="ph" href="product.html?p=${id}" tabindex="-1" aria-hidden="true">${p.was?`<span class="tagl">Save ${money(p.was-p.price)}</span>`:''}<img loading="lazy" decoding="async" src="${p.box}" alt=""><img loading="lazy" decoding="async" class="alt" src="${p.alt}" alt=""></a>
+ ${cgal(id,p.gal,'ph',p.was?`<span class="tagl">Save ${money(p.was-p.price)}</span>`:'')}
  <button class="qvb" data-view="${id}" aria-label="Quick view ${p.name}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
  <div class="meta"><div class="stp">${p.step}</div><h3><a href="product.html?p=${id}">${p.name}</a></h3><div class="sz">${p.size}</div>
  <div class="row"><span class="pr">${money(p.price)}${p.was?`<s>${money(p.was)}</s>`:''}</span><button class="btn" data-add="${id}">Add</button></div></div></article>`};
@@ -218,7 +233,7 @@ function offerStrip(el,amount){if(!el)return;const o=OFFERS.find(x=>x.code),cur=
  el.innerHTML=`<ul class="ostrip">${h}</ul>`;
  const b=el.querySelector('[data-code]');if(b)b.onclick=()=>applyCode(b.dataset.code,b)}
 
-window.CC={P,ORDER,money,unit,SUB,FREE,SHIP,BADGES,add,openBag,openQV,closeAll,toast,watch,entries,count,subtotal,totals,setQty,clear,getCoupon,setCoupon,freebar,card,setMenu,OFFERS,offerStrip,applyCode,reduce,$,$$};
+window.CC={P,ORDER,money,unit,SUB,FREE,SHIP,BADGES,add,openBag,openQV,closeAll,toast,watch,entries,count,subtotal,totals,setQty,clear,getCoupon,setCoupon,freebar,card,cgal,setMenu,OFFERS,offerStrip,applyCode,reduce,$,$$};
 /* the Fill the sheet discount game sits under the footer */
 if(document.querySelector('footer')){const ps=document.createElement('script');ps.src='js/punch.js';document.body.appendChild(ps)}
 })();

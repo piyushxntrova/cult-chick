@@ -8,7 +8,7 @@
 <link rel="icon" href="img/mono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=5">
 </head>
 <body data-page="shop">
 <main class="page">
@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span><a href="shop.html">Shop</a></span><span id="crumb"></span></nav>
     <div class="pdp">
       <div class="gal">
-        <div class="main"><span class="badge" id="gBadge"></span><img id="gMain" src="img/lineup-crop.png" alt=""></div>
+        <div class="main"><span class="badge" id="gBadge"></span><img id="gMain" src="img/lineup-crop.png" alt=""><button type="button" class="garr prev" id="gPrev" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="garr next" id="gNext" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
         <div class="thumbs" id="thumbs"></div>
       </div>
       <form class="pinfo buybox" id="pform">
@@ -33,11 +33,16 @@
           <label class="opt"><input type="radio" name="ptype" value="once" checked><span class="t">One-time purchase<small>Delivered once</small></span><span class="price" id="prOnce"></span></label>
           <label class="opt"><input type="radio" name="ptype" value="sub"><span class="t">Subscribe &amp; save 15%<small>Refill every 2 months. Skip, pause or cancel anytime.</small></span><span class="price" id="prSub"></span></label>
         </div>
-        <div class="brow">
+        <div class="qrow">
+          <span>Quantity</span>
           <div class="qty"><button type="button" data-q="-1" aria-label="Decrease">−</button><output id="qty">1</output><button type="button" data-q="1" aria-label="Increase">+</button></div>
-          <button class="btn" type="submit" id="addBtn">Add to bag</button>
         </div>
-        <button class="btn express" type="button" id="buyNow">Buy now</button>
+        <!-- Pinned to the bottom of the screen on phone and laptop; the rest of the page scrolls under it -->
+        <div class="buyfix" id="buyfix">
+          <div class="bfname" id="mbName"></div>
+          <button class="btn" type="submit" id="addBtn">Add to bag</button>
+          <button class="btn express" type="button" id="buyNow">Buy now</button>
+        </div>
         <!-- Trust badges: confirm each claim with the client before launch -->
         <div id="badges"></div>
         <div class="trust"><span>Secure checkout</span><span>Free shipping over ₹999</span><span>30-day returns</span><span>Cash on delivery available</span></div>
@@ -76,9 +81,8 @@
   </section>
 </main>
 
-<div class="mbar" id="mbar" aria-hidden="true"><div id="mbName"></div><button class="btn" id="mbAdd" tabindex="-1">Add to bag</button></div>
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=5"></script>
 <script src="js/depot.js"></script>
 <script src="js/spin.js"></script>
 <script>
@@ -97,7 +101,9 @@ $('#badges').innerHTML=BADGES;
 if(CC.SPIN&&CC.SPIN[id])$('.gal .main').insertAdjacentHTML('beforeend',`<button class="spinbtn" type="button" data-spin="${id}"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/></svg>View in 360°</button>`);
 $('#gBadge').textContent=p.was?`Save ${money(p.was-p.price)}`:p.step;
 const sub=()=>$('#ptype input:checked').value==='sub';
-const setImg=i=>{img=i;$('#gMain').src=p.gal[i];$('#gMain').alt=`${p.name}, image ${i+1}`;$$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+const setImg=i=>{img=i;$('#gMain').src=p.gal[i];$('#gMain').alt=`${p.name}, image ${i+1}`;$$('#thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ const one=p.gal.length<2;$('#gPrev').hidden=$('#gNext').hidden=one;$('#gPrev').disabled=i===0;$('#gNext').disabled=i===p.gal.length-1};
+$('#gPrev').onclick=()=>setImg(Math.max(0,img-1));$('#gNext').onclick=()=>setImg(Math.min(p.gal.length-1,img+1));
 $('#thumbs').innerHTML=p.gal.map((g,i)=>`<button type="button" data-i="${i}" aria-label="Image ${i+1}"><img src="${g}" alt=""></button>`).join('');
 $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)setImg(+b.dataset.i)};setImg(0);
 /* swipe on the main image for touch */
@@ -111,19 +117,16 @@ const render=()=>{const s=sub(),u=unit(id,s),was=p.was||(s?p.price:0);
  CC.offerStrip($('#pOffer'),u*qty)};
 document.addEventListener('cc:bag',()=>render());
 $('#ptype').onchange=render;
-$$('.brow [data-q]').forEach(b=>b.onclick=()=>{qty=Math.min(9,Math.max(1,qty+ +b.dataset.q));render()});
+$$('#pform [data-q]').forEach(b=>b.onclick=()=>{qty=Math.min(9,Math.max(1,qty+ +b.dataset.q));render()});
 $('#pform').onsubmit=e=>e.preventDefault();
 CC.trolley($('#addBtn'),()=>{const n=qty,s=sub();return{id,add:()=>add(id,n,s,true),after:openBag}});
 CC.depot($('#buyNow'),()=>{const n=qty,s=sub();return()=>{clear();add(id,n,s,true);location.href='checkout.html'}});
-$('#mbAdd').onclick=e=>{const n=qty,s=sub();CC.fly(e.currentTarget,id,()=>{add(id,n,s,true);openBag()})};
 render();
 /* ritual steps */
 const steps=['cleanser','serum','spf'];
 $('#steps').innerHTML=steps.map((s,i)=>`<a class="st3 rv${s===id?' on':''}" href="product.html?p=${s}"><img loading="lazy" decoding="async" src="${P[s].box}" alt=""><div><small>Step ${i+1} · ${P[s].step}</small><b>${P[s].short}</b><span>${s===id?'You are here':money(P[s].price)}</span></div></a>`).join('');
 /* cross-sell */
 $('#xsell').innerHTML=ORDER.filter(x=>x!==id).map(card).join('');watch();
-/* sticky mobile bar shows once the main add button scrolls away */
-const mbar=$('#mbar');new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;mbar.classList.toggle('on',on);mbar.setAttribute('aria-hidden',!on);$('#mbAdd').tabIndex=on?0:-1}).observe($('#addBtn'));
 }
 </script>
 </body>

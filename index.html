@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=5">
 <style>
 /* VOICE   quiet luxury skincare: porcelain, silver, black ink, one breath of aqua
    IDEA    the video's scroll story retold for skin: ten-step shelf to three, twist-lift-drop, formula orbit, ritual, buy
@@ -47,8 +47,10 @@ html.has-ob .hero{padding-top:148px}
 .rcard{display:flex;flex-direction:column;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);padding:14px 14px 16px}
 .rcard .pt{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--muted)}
 .rcard .pt i{font-style:normal;padding:4px 8px;background:var(--ink);color:var(--aqua);font-size:11px}
-.rcard .ph{display:flex;align-items:flex-end;justify-content:center;height:clamp(220px,24vw,300px);margin:10px 0 14px}
-.rcard .ph img{max-height:100%;width:auto;max-width:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px rgba(18,18,20,.18))}
+.rcard .cgal{margin:10px 0 14px}
+.rcard .ph{position:relative;display:block;height:clamp(220px,24vw,300px)}
+.rcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 18px rgba(18,18,20,.18))}
+.rcard .cg-dots{bottom:-8px}
 .rcard:hover .ph img{transform:translateY(-8px)}
 .rcard .nm{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:auto}
 .rcard .nm a{font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);text-decoration:none;line-height:1.3}
@@ -76,6 +78,28 @@ html.has-ob .hero{padding-top:148px}
 .row10{position:absolute;left:50%;top:60%;width:0;height:0}
 .mini{position:absolute;height:calc(clamp(96px,23vw,300px)*var(--r));translate:-50% -100%}
 .mini img{height:100%;width:auto;max-width:none}
+/* tap a bottle on the ten-step shelf: it wobbles "nope" and an oops card points to the cultchick bottle that does the job */
+.mini{padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mini img{transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s;transform-origin:50% 100%}
+@media(hover:hover){.mini:hover img{transform:translateY(-10px);filter:drop-shadow(0 16px 14px rgba(18,18,20,.22))}}
+.mini:focus-visible{outline:2px solid var(--aqua-d);outline-offset:6px;border-radius:8px}
+.mini.nope img{animation:nope .6s cubic-bezier(.36,.07,.19,.97)}
+@keyframes nope{0%,100%{transform:none}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}75%{transform:rotate(-2deg)}}
+.scap .tap{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--aqua-d)}
+.scap .tap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua-d);animation:tapdot 1.6s ease-in-out infinite}
+@keyframes tapdot{0%,100%{box-shadow:0 0 0 0 rgba(47,138,135,.45)}60%{box-shadow:0 0 0 9px rgba(47,138,135,0)}}
+.oops{position:fixed;z-index:70;width:min(310px,calc(100vw - 24px));padding:16px 16px 14px;border-radius:22px;background:var(--ink);color:#f3f2f7;box-shadow:0 30px 60px -24px rgba(18,18,20,.6);opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transform-origin:var(--ox,50%) 100%;transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.3,1),visibility .25s}
+.oops.on{opacity:1;visibility:visible;transform:none}
+.oops::after{content:"";position:absolute;left:var(--ox,50%);bottom:-7px;width:16px;height:16px;translate:-50% 0;rotate:45deg;border-radius:3px;background:var(--ink)}
+.oops.below{transform-origin:var(--ox,50%) 0}
+.oops.below::after{bottom:auto;top:-7px}
+.oops .ox{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#f3f2f7;font-size:18px;line-height:1;cursor:pointer}
+.oops .ow{display:flex;gap:14px;align-items:center}
+.oops .ow img{width:54px;height:76px;object-fit:contain;flex:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+.oops .oh{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1;font-style:italic;color:var(--aqua)}
+.oops p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#cfcfd8;padding-right:14px}
+.oops .btn{width:100%;min-height:44px;margin-top:14px;background:#f3f2f7;color:var(--ink);font-size:14px}
+.oops .btn:hover{background:var(--aqua)}
 .shviz{display:flex;align-items:flex-end;justify-content:center;height:100%}
 .shviz img{height:calc(124px*var(--r));width:auto;margin:0 -3px;flex:none}
 .plank{position:absolute;left:50%;top:60%;width:min(94vw,1180px);height:10px;translate:-50% 0;border-radius:5px;background:linear-gradient(#fff,#d9d8de);box-shadow:0 14px 24px -12px rgba(18,18,20,.4)}
@@ -350,8 +374,9 @@ html.has-ob .hero{padding-top:148px}
       <h2 class="say" id="sayB" style="opacity:0">cultchick needs <em>three.</em></h2>
       <div class="plank" id="plank"></div>
       <div class="row10" id="row10"></div>
-      <p class="scap" id="scap1"><b>Ten bottles. Ten steps.</b>Toner, essence, serum, ampoule, mist, oil, gel, cream, eye cream, mask. Every single day.</p>
+      <p class="scap" id="scap1"><b>Ten bottles. Ten steps.</b>Toner, essence, serum, ampoule, mist, oil, gel, cream, eye cream, mask. Every single day.<br><span class="tap">Go on, pick a bottle</span></p>
       <p class="scap" id="scap2"><b>Cleanse · Treat · Protect</b>Three formulas made to layer. Two minutes, morning and night.<br><a class="btn" href="product.html?p=ritual">Shop the 3-step ritual</a></p>
+      <div class="oops" id="oops" role="dialog" aria-live="polite" aria-label="Skip this step"><button class="ox" type="button" aria-label="Close">×</button><div class="ow"><img id="oImg" src="img/cut/cleanser.png" alt=""><div><div class="oh" id="oHead">Oops!</div><p id="oText"></p></div></div><a class="btn" id="oBtn" href="product.html?p=cleanser">Meet the cleanser →</a></div>
       <div class="three" id="three">
         <figure><img decoding="async" class="feather" src="img/cleanser.png" alt="Cleanser"><figcaption><i>01</i>Cleanse</figcaption></figure>
         <figure><img decoding="async" class="feather" src="img/serum.png" alt="Serum"><figcaption><i>02</i>Treat</figcaption></figure>
@@ -486,7 +511,7 @@ html.has-ob .hero{padding-top:148px}
 </main>
 
 
-<script src="js/site.js"></script>
+<script src="js/site.js?v=5"></script>
 <script src="js/depot.js"></script>
 <script src="js/spin.js"></script>
 <script src="js/voices.js"></script>
@@ -511,15 +536,45 @@ const hero=()=>{const p=clamp(scrollY/innerHeight);hb.forEach((b,i)=>{const d=+b
 /* real photos of a typical ten-step shelf, cut from img/shelf-ten.png; r = height relative to the toner */
 const ten=[['toner',333],['essence',304],['serum',259],['ampoule',235],['mist',296],['oil',260],['gel',273],['cream',133],['eye',252],['mask',129]].map(([n,h])=>[n,(h/333).toFixed(3)]);
 const mini=([n,r])=>`<img loading="lazy" decoding="async" src="img/shelf/${n}.png" alt="">`;
-$('#row10').innerHTML=ten.map(m=>`<div class="mini" style="--r:${m[1]}">${mini(m)}</div>`).join('');
+/* what each of the ten bottles says when tapped, and which cultchick bottle it points to */
+const NOPE={
+ toner:['Oops!','Toner is step two of ten. Our gentle cleanser leaves skin fresh, never stripped, so skip it.','cleanser'],
+ essence:['Plot twist.','No essence needed. One weightless serum does the work.','serum'],
+ serum:['So close!','Right idea, wrong bottle. Ours has 3% tranexamic acid for dark spots.','serum'],
+ ampoule:['Déjà vu?','Ampoule, essence, serum: same idea, three bottles. We made it one.','serum'],
+ mist:['Psst…','A mist feels nice. It won’t stop the sun. SPF 50 PA++++ will.','spf'],
+ oil:['Slippery one.','Oil on breakout-prone skin? Start with a cleanser made for it.','cleanser'],
+ gel:['Nope, not that gel.','The only gel you need is our clear gel cleanser.','cleanser'],
+ cream:['Heavy, man.','Cream, then sunscreen, then… Our SPF is lightweight, non-greasy and matte.','spf'],
+ eye:['Eye see you.','Another tiny tube? Spend that step on the serum that evens tone.','serum'],
+ mask:['Oops, mask off.','Weekly masks, daily guilt. Three steps, twice a day, is the whole plan.','ritual']};
+const NAME={cleanser:'the cleanser',serum:'the serum',spf:'the sunscreen',ritual:'the 3-step ritual'};
+$('#row10').innerHTML=ten.map(m=>`<button type="button" class="mini" data-n="${m[0]}" style="--r:${m[1]}" aria-label="${m[0]}: do I need it?">${mini(m)}</button>`).join('');
+{const box=$('#oops');let openY=null,shut;
+ const close=()=>{box.classList.remove('on');openY=null};
+ const open=b=>{const [h,t,id]=NOPE[b.dataset.n];$('#oHead').textContent=h;$('#oText').textContent=t;
+  $('#oImg').src=id==='ritual'?'img/trio.png':`img/cut/${id}.png`;$('#oBtn').href=`product.html?p=${id}`;$('#oBtn').textContent=`Meet ${NAME[id]} →`;
+  b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');
+  /* place it above the bottle, kept on screen; drop below if there is no room */
+  box.classList.remove('on');const r=b.getBoundingClientRect(),w=box.offsetWidth,hh=box.offsetHeight,cx=r.left+r.width/2;
+  const left=Math.max(12,Math.min(innerWidth-w-12,cx-w/2));let top=r.top-hh-16,below=false;if(top<84){top=r.bottom+16;below=true}
+  box.style.left=left+'px';box.style.top=top+'px';box.style.setProperty('--ox',Math.max(22,Math.min(w-22,cx-left))+'px');box.classList.toggle('below',below);
+  requestAnimationFrame(()=>box.classList.add('on'));openY=scrollY;clearTimeout(shut);shut=setTimeout(close,9000)};
+ $('#row10').addEventListener('click',e=>{const b=e.target.closest('.mini');if(b)open(b)});
+ box.querySelector('.ox').onclick=close;
+ document.addEventListener('click',e=>{if(openY!=null&&!e.target.closest('#oops,.mini'))close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ /* the bottles move with the scroll, so the card goes once the page moves */
+ addEventListener('scroll',()=>{if(openY!=null&&Math.abs(scrollY-openY)>60)close()},{passive:true});
+ box.addEventListener('mouseenter',()=>clearTimeout(shut))}
 const minis=$$('.mini'),threeFigs=$$('#three figure'),shelfEl=$('#shelfScene');
 const stick=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 const shelf=()=>{const p=stick(shelfEl),m=ease(seg(p,.2,.55)),sw=Math.min(innerWidth*.09,118);
- minis.forEach((e,i)=>{e.style.transform=`translate(${(i-4.5)*sw*(1-m)}px,${-m*40}px) scale(${1-m*.6}) rotate(${(i-4.5)*m*6}deg)`;e.style.opacity=1-seg(p,.4,.56)});
+ minis.forEach((e,i)=>{e.style.transform=`translate(${(i-4.5)*sw*(1-m)}px,${-m*40}px) scale(${1-m*.6}) rotate(${(i-4.5)*m*6}deg)`;const o=1-seg(p,.4,.56);e.style.opacity=o;e.style.pointerEvents=o<.5?'none':''});
  $('#plank').style.opacity=1-seg(p,.42,.58);$('#scap1').style.opacity=1-seg(p,.24,.36);$('#scap2').style.opacity=seg(p,.68,.8);
  const a=seg(p,.28,.4);$('#sayA').style.opacity=1-a;$('#sayA').style.transform=`translateY(${-a*30}px)`;
  const b=seg(p,.5,.62);$('#sayB').style.opacity=b;$('#sayB').style.transform=`translateY(${(1-b)*30}px)`;
- $('#three').style.setProperty('--on',seg(p,.48,.66));
+ $('#three').style.setProperty('--on',seg(p,.48,.66));$('#three').style.pointerEvents=seg(p,.5,.72)<.5?'none':'';
  threeFigs.forEach((f,i)=>{const t=ease(seg(p,.5+i*.06,.72+i*.06));f.style.opacity=t;f.style.transform=`translateY(${(1-t)*70}px)`})};
 
 /* dropper scene */
@@ -577,7 +632,7 @@ CC.trolley($('#gAdd'),()=>{const id=GS[gi].id;return{id,add:()=>add(id,1,false,t
 
 /* the range cards */
 const RANGE=[['ritual','img/lineup-crop.png'],['cleanser','img/cut/cleanser.png'],['serum','img/cut/serum.png'],['spf','img/cut/spf.png']];
-$('#rgrid').innerHTML=RANGE.map(([id,img])=>{const pr=P[id];return `<article class="rcard"><div class="pt"><span>${pr.step}</span>${pr.was?`<i>Save ${money(pr.was-pr.price)}</i>`:''}</div><a class="ph" href="product.html?p=${id}" aria-label="${pr.name}"><img loading="lazy" decoding="async" src="${img}" alt="${pr.name}"></a><div class="nm"><a href="product.html?p=${id}">${id==='ritual'?'The Ritual set':pr.name}</a><span>${money(pr.price)}${pr.was?`<s>${money(pr.was)}</s>`:''}</span></div><div class="sz">${pr.size}</div><button class="btn buy" type="button" data-buy="${id}">Buy now</button></article>`}).join('');
+$('#rgrid').innerHTML=RANGE.map(([id,img])=>{const pr=P[id];return `<article class="rcard"><div class="pt"><span>${pr.step}</span>${pr.was?`<i>Save ${money(pr.was-pr.price)}</i>`:''}</div>${CC.cgal(id,[img,...pr.gal])}<div class="nm"><a href="product.html?p=${id}">${id==='ritual'?'The Ritual set':pr.name}</a><span>${money(pr.price)}${pr.was?`<s>${money(pr.was)}</s>`:''}</span></div><div class="sz">${pr.size}</div><button class="btn buy" type="button" data-buy="${id}">Buy now</button></article>`}).join('');
 $$('#rgrid [data-buy]').forEach(b=>{const id=b.dataset.buy;CC.trolley(b,()=>({id,add:()=>add(id,1,false,true),after:openBag}))});
 /* growing card */
 const gc=$('#growCard');const grow=()=>{const q=pass($('#growSec')),p=ease(seg(q,0,.45));gc.style.transform=`scale(${lerp(.86,1,p)})`;gc.style.borderRadius=lerp(56,28,p)+'px';
